@@ -1,5 +1,5 @@
 /* Season Plans service worker: lets the app open instantly and work offline. */
-var CACHE = "season-plans-v1";
+var CACHE = "season-plans-v3";
 var SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png"];
 
 self.addEventListener("install", function(e){
