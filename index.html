@@ -29,9 +29,9 @@ header h1{flex:1;margin:0;font-size:1.55rem;line-height:1.15;overflow:hidden;tex
 .back[hidden]{display:none}
 .back svg{width:1.2rem;height:1.2rem}
 main{flex:1;overflow-y:auto;padding:.4rem 1.1rem 1.5rem;-webkit-overflow-scrolling:touch}
-nav{display:flex;background:var(--card);border-top:2px solid var(--line);border-radius:1.4rem 1.4rem 0 0;padding:.35rem .5rem calc(env(safe-area-inset-bottom) + .35rem);gap:.25rem}
-nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:.15rem;padding:.45rem 0;border-radius:1rem;font-size:.78rem;font-weight:700;color:var(--muted)}
-nav button svg{width:1.45rem;height:1.45rem}
+nav{display:flex;background:var(--card);border-top:2px solid var(--line);border-radius:1.4rem 1.4rem 0 0;padding:.35rem .4rem calc(env(safe-area-inset-bottom) + .35rem);gap:.2rem}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:.15rem;padding:.45rem 0;border-radius:1rem;font-size:.74rem;font-weight:700;color:var(--muted)}
+nav button svg{width:1.4rem;height:1.4rem}
 nav button.on{background:var(--accent);color:var(--accent-fg)}
 
 /* home */
@@ -51,23 +51,17 @@ nav button.on{background:var(--accent);color:var(--accent-fg)}
 /* form */
 .field{margin-bottom:1rem}
 .field>label,.lbl{display:block;font-size:.82rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 .35rem .15rem}
-.lbl small{text-transform:none;letter-spacing:0;font-weight:600}
-input[type=text],input[type=date],textarea{width:100%;background:var(--card);border:2px solid var(--line);border-radius:1rem;padding:.65rem .8rem;min-height:2.8rem;outline:none}
+.lbl small,.field>label small{text-transform:none;letter-spacing:0;font-weight:600}
+input[type=text],input[type=date],input[type=time],input[type=number],textarea{width:100%;background:var(--card);border:2px solid var(--line);border-radius:1rem;padding:.65rem .8rem;min-height:2.8rem;outline:none}
 input:focus,textarea:focus{border-color:var(--accent)}
 textarea{resize:vertical;min-height:3.4rem}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
 .row2>.field{min-width:0}
 .err{color:#d6336c;font-size:.82rem;font-weight:700;margin:.3rem .2rem 0}
-.sw{display:flex;align-items:center;gap:.7rem;background:var(--card);border:2px solid var(--line);border-radius:1rem;padding:.65rem .8rem;margin-bottom:1rem}
-.sw input{width:1.3rem;height:1.3rem;accent-color:var(--accent);flex:none}
-.sw span{font-size:.92rem}
-.sw small{display:block;color:var(--muted)}
 .req{background:var(--card);border:2px solid var(--line);border-radius:1rem;padding:.55rem;margin-bottom:.55rem}
 .req .top{display:flex;gap:.4rem;margin-bottom:.4rem}
 .req input,.req textarea{border-radius:.8rem;background:var(--input);min-height:2.5rem}
 .req textarea{min-height:3rem}
-.task{display:flex;align-items:center;gap:.4rem;margin-bottom:.45rem}
-.task .dot{width:.55rem;height:.55rem;border-radius:50%;background:var(--accent);flex:none;margin:0 .2rem}
 .x{flex:none;width:2.3rem;height:2.3rem;border-radius:50%;display:grid;place-items:center;color:var(--muted);font-size:1.3rem;line-height:1}
 .add{display:inline-flex;align-items:center;gap:.35rem;padding:.5rem .9rem;border-radius:99px;background:var(--card);border:2px dashed var(--line);font-weight:700;font-size:.9rem}
 .types{display:flex;flex-wrap:wrap;gap:.5rem}
@@ -89,8 +83,6 @@ textarea{resize:vertical;min-height:3.4rem}
 .rq:first-of-type{border-top:0;padding-top:0}
 .rq .how{color:var(--muted);font-size:.92rem;margin-top:.15rem}
 .rq .how b{color:var(--text)}
-.blk ul{margin:0;padding-left:1.2rem}
-.blk li{margin:.2rem 0}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:.4rem}
 .actions .btn{margin:0}
 
@@ -102,6 +94,7 @@ textarea{resize:vertical;min-height:3.4rem}
 .th.on{border-color:var(--text)}
 .th i{display:block;height:1.3rem;border-radius:.6rem;margin-bottom:.35rem}
 .seg{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem}
+.seg.c3{grid-template-columns:repeat(3,1fr)}
 .seg button{padding:.5rem 0;border-radius:.9rem;background:var(--input);border:2px solid var(--line);font-weight:800}
 .seg button.on{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
 .fonts button{display:block;width:100%;text-align:left;padding:.6rem .8rem;border-radius:.9rem;background:var(--input);border:2px solid var(--line);margin-bottom:.4rem;font-size:1.05rem}
@@ -135,6 +128,42 @@ textarea{resize:vertical;min-height:3.4rem}
 .stg .sb + .rq{border-top:0;padding-top:.1rem}
 .goalhead{margin:0 0 .5rem}
 
+/* task editor */
+.tk{background:var(--input);border:2px solid var(--line);border-radius:.9rem;padding:.5rem;margin:.5rem 0}
+.tk .tkt{display:flex;gap:.4rem;margin-bottom:.4rem}
+.tk input{background:var(--card);border-radius:.8rem;min-height:2.5rem}
+.kinds{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.4rem}
+.kb{padding:.3rem .7rem;border-radius:99px;background:var(--card);border:2px solid var(--line);font-weight:800;font-size:.8rem}
+.kb.on{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.dayrow{display:flex;gap:.3rem;flex-wrap:wrap;margin-bottom:.4rem}
+.dchip{min-width:2.5rem;padding:.35rem .4rem;border-radius:.7rem;background:var(--card);border:2px solid var(--line);font-weight:800;font-size:.8rem;text-align:center}
+.dchip.on{background:#8B5CF6;color:#fff;border-color:#8B5CF6}
+.tf{margin-bottom:.4rem}
+.tf label{display:block;font-size:.72rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 .2rem .1rem}
+.tf label small{text-transform:none;letter-spacing:0;font-weight:600}
+.tf2{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.tf2>div{min-width:0}
+.sublbl{font-size:.74rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:.6rem 0 0 .1rem}
+
+/* task display (detail) */
+.tbadge{display:inline-block;flex:none;color:#fff;border-radius:99px;padding:.1rem .6rem;font-size:.72rem;font-weight:800;letter-spacing:.02em}
+.tls{margin-top:.35rem}
+.tl{display:flex;gap:.5rem;align-items:flex-start;padding:.3rem 0}
+.tl .tbadge{margin-top:.15rem;min-width:4.3rem;text-align:center}
+.tl small{display:block;color:var(--muted)}
+.sb2{font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-top:.5rem}
+
+/* tasks tab */
+.legend{display:flex;flex-wrap:wrap;gap:.35rem;margin:.2rem 0 .8rem}
+.tday{margin:1rem 0 .4rem;font-size:.85rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.tday.today{color:var(--accent)}
+.titem{display:flex;align-items:center;gap:.7rem;width:100%;text-align:left;background:var(--card);border-radius:1rem;border-left:7px solid;padding:.6rem .7rem;margin-bottom:.5rem}
+.titem .ttime{flex:none;width:4.3rem;font-size:.78rem;font-weight:800;color:var(--muted)}
+.titem .tbody{flex:1;min-width:0}
+.titem .ttx{font-weight:800;overflow-wrap:anywhere}
+.titem .tsub{font-size:.8rem;color:var(--muted);overflow-wrap:anywhere}
+.pdot{display:inline-block;width:.6rem;height:.6rem;border-radius:50%;margin-right:.3rem}
+
 /* suggestions */
 .sugg{background:var(--card);border-radius:1.3rem;border-left:9px solid;padding:.8rem 1rem;margin-bottom:.7rem}
 .sugg .stt{font-weight:800;font-size:1.05rem}
@@ -160,6 +189,7 @@ textarea{resize:vertical;min-height:3.4rem}
   <main id="view"></main>
   <nav>
     <button data-act="tab" data-v="create" id="tab-create"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Create</button>
+    <button data-act="tab" data-v="tasks" id="tab-tasks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.3 1.3L7 5M3.5 12l1.3 1.3L7 11M3.5 18l1.3 1.3L7 17"/></svg>Tasks</button>
     <button data-act="tab" data-v="home" id="tab-home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Home</button>
     <button data-act="tab" data-v="settings" id="tab-settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Settings</button>
   </nav>
@@ -175,6 +205,9 @@ textarea{resize:vertical;min-height:3.4rem}
 var KEY = "season-plans-v1";
 var FS = [14, 16, 18, 20];
 var FS_LABEL = ["Small", "Medium", "Large", "Huge"];
+var DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+var TIME_RE = /^\d{2}:\d{2}$/;
+var DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
 var TYPES = {
   Knowledge: {bg: "#FFC90E", fg: "#2a2100"},
@@ -186,6 +219,15 @@ var TYPES = {
   Creative:  {bg: "#EC4899", fg: "#ffffff"},
   Other:     {bg: "#6B7280", fg: "#ffffff"}
 };
+
+/* task colours: every repeat type has its own colour, daily is sky blue */
+var FREQ = {
+  daily:   {l: "Daily",   c: "#0284C7"},
+  weekly:  {l: "Weekly",  c: "#7C3AED"},
+  monthly: {l: "Monthly", c: "#EA580C"},
+  yearly:  {l: "Yearly",  c: "#DB2777"}
+};
+var KIND_COL = {once: "#15803D", text: "#6B7280"};
 
 var THEMES = {
   sky:     {name: "Sky",      sw: "#9edbeb", v: {"--bg":"#9edbeb","--card":"#ffffff","--input":"#f3fbfd","--text":"#0f2a33","--muted":"#4d6b76","--accent":"#0e7490","--accent-fg":"#ffffff","--line":"rgba(15,42,51,.28)"}},
@@ -214,6 +256,7 @@ var focusSel = null;
 var dirty = false;
 var syncState = "local";
 var lastDay = null;
+var taskRange = 7;
 
 try {
   var raw = localStorage.getItem(KEY);
@@ -233,6 +276,10 @@ function pad(n){ return (n < 10 ? "0" : "") + n; }
 function today(){ var d = new Date(); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
 function utc(s){ var p = s.split("-"); return Date.UTC(+p[0], +p[1] - 1, +p[2]); }
 function diff(a, b){ return Math.round((utc(a) - utc(b)) / 864e5); }
+function addDays(s, n){
+  var d = new Date(utc(s) + n * 864e5);
+  return d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate());
+}
 function addYears(s, k){
   if (!k) return s;
   var p = s.split("-"), y = +p[0] + k, m = +p[1], d = +p[2];
@@ -244,22 +291,26 @@ function fmt(s){
   if (!s) return "";
   return new Date(utc(s)).toLocaleDateString("en-GB", {day: "numeric", month: "short", year: "numeric", timeZone: "UTC"});
 }
+function fmtMD(s){
+  if (!s) return "";
+  return new Date(utc(s)).toLocaleDateString("en-GB", {day: "numeric", month: "long", timeZone: "UTC"});
+}
+function fmtDay(s){
+  return new Date(utc(s)).toLocaleDateString("en-GB", {weekday: "short", day: "numeric", month: "short", timeZone: "UTC"});
+}
+function fmtTime(t){
+  if (!t) return "";
+  var p = t.split(":"), h = +p[0];
+  var ap = h >= 12 ? "PM" : "AM";
+  h = h % 12 || 12;
+  return h + ":" + p[1] + " " + ap;
+}
+function ordinal(n){ var s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
+function dowOf(s){ return (new Date(utc(s)).getUTCDay() + 6) % 7; }   /* Monday = 0 */
 function pl(n, w){ return n + " " + w + (n === 1 ? "" : "s"); }
 function T(type){ return TYPES[type] || TYPES.Other; }
 
 function win(p){ return {s: p.start, e: p.end}; }
-
-/* Older saved plans: one goal + flat requirements -> goals with stages. Drops the old yearly-repeat flag. */
-function migrate(p){
-  if (!p.goals) {
-    var reqs = (p.reqs || []).map(function(r){ return {text: r.text || "", note: r.note || ""}; });
-    p.goals = (p.goal || reqs.length) ? [{text: p.goal || "", stages: reqs.length ? [{title: "", reqs: reqs}] : []}] : [];
-  }
-  delete p.goal; delete p.reqs; delete p.repeat;
-  if (!p.tasks) p.tasks = [];
-  if (!p.sugg) p.sugg = {};
-  return p;
-}
 function statusOf(w){
   var t = today();
   if (t < w.s) return "soon";
@@ -275,6 +326,88 @@ function stText(w, st){
 function progress(w){
   var t = today(), total = diff(w.e, w.s) + 1, done = diff(t, w.s) + 1;
   return Math.max(0, Math.min(100, Math.round(done / total * 100)));
+}
+
+/* ---------- tasks ---------- */
+function newTask(){ return {text: "", kind: "text", deadline: "", date: "", time: "", freq: "daily", days: [], dom: 1, ymd: ""}; }
+function normTask(x){
+  var t = newTask();
+  if (typeof x === "string") { t.text = x; return t; }
+  if (!x || typeof x !== "object") return t;
+  t.text = typeof x.text === "string" ? x.text : "";
+  if (x.kind === "once" || x.kind === "repeat" || x.kind === "text") t.kind = x.kind;
+  if (DATE_RE.test(x.deadline || "")) t.deadline = x.deadline;
+  if (DATE_RE.test(x.date || "")) t.date = x.date;
+  if (TIME_RE.test(x.time || "")) t.time = x.time;
+  if (Object.prototype.hasOwnProperty.call(FREQ, x.freq)) t.freq = x.freq;
+  if (Array.isArray(x.days)) x.days.forEach(function(d){ d = +d; if (d >= 0 && d <= 6 && t.days.indexOf(d) < 0) t.days.push(d); });
+  var dom = parseInt(x.dom, 10);
+  if (dom >= 1 && dom <= 31) t.dom = dom;
+  if (DATE_RE.test(x.ymd || "")) t.ymd = x.ymd;
+  return t;
+}
+function normTasks(a){ return (Array.isArray(a) ? a : []).map(normTask); }
+function tkColor(k){ return k.kind === "repeat" ? FREQ[k.freq].c : KIND_COL[k.kind]; }
+function tkLabel(k){ return k.kind === "repeat" ? FREQ[k.freq].l : (k.kind === "once" ? "One time" : "Text"); }
+function taskDesc(k){
+  var tm = k.time ? " · " + fmtTime(k.time) : "";
+  if (k.kind === "text") return k.deadline ? "Deadline " + fmt(k.deadline) : "No set time";
+  if (k.kind === "once") return fmt(k.date) + tm;
+  if (k.freq === "daily") return "Every day" + tm;
+  if (k.freq === "weekly") return "Every " + (k.days.slice().sort().map(function(i){ return DAYS[i]; }).join(", ") || "week") + tm;
+  if (k.freq === "monthly") return "Monthly on the " + ordinal(k.dom) + tm;
+  return "Every year on " + fmtMD(k.ymd) + tm;
+}
+/* Does this task fall on a given day? Recurring tasks only run inside the plan's dates. */
+function occursOn(k, date, p){
+  if (k.kind === "once") return k.date === date;
+  if (k.kind === "text") return !!k.deadline && k.deadline === date;
+  if (date < p.start || date > p.end) return false;
+  if (k.freq === "daily") return true;
+  var q = date.split("-");
+  if (k.freq === "weekly") return k.days.indexOf(dowOf(date)) >= 0;
+  if (k.freq === "monthly") {
+    var last = new Date(Date.UTC(+q[0], +q[1], 0)).getUTCDate();
+    return +q[2] === Math.min(k.dom, last);
+  }
+  var base = (k.ymd || p.start).split("-"), bm = +base[1], bd = +base[2], y = +q[0];
+  var leap = (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+  if (bm === 2 && bd === 29 && !leap) bd = 28;
+  return +q[1] === bm && +q[2] === bd;
+}
+/* Visit every task of a plan: plan-level, stage-level and requirement-level. */
+function eachTask(p, fn){
+  (p.tasks || []).forEach(function(t){ fn(t, {where: "plan", label: ""}); });
+  var many = (p.goals || []).length > 1;
+  (p.goals || []).forEach(function(g, gi){
+    (g.stages || []).forEach(function(s, si){
+      var sl = (many ? "Goal " + (gi + 1) + " › " : "") + "Stage " + (si + 1) + (s.title ? " · " + s.title : "");
+      (s.tasks || []).forEach(function(t){ fn(t, {where: "stage", label: sl}); });
+      (s.reqs || []).forEach(function(r){
+        (r.tasks || []).forEach(function(t){ fn(t, {where: "req", label: sl + " › " + (r.text || "Requirement")}); });
+      });
+    });
+  });
+}
+
+/* Older saved plans: single goal + flat requirements, plain-text tasks. Brings them up to date. */
+function migrate(p){
+  if (!p.goals) {
+    var reqs = (p.reqs || []).map(function(r){ return {text: r.text || "", note: r.note || ""}; });
+    p.goals = (p.goal || reqs.length) ? [{text: p.goal || "", stages: reqs.length ? [{title: "", reqs: reqs}] : []}] : [];
+  }
+  delete p.goal; delete p.reqs; delete p.repeat;
+  p.tasks = normTasks(p.tasks);
+  p.goals.forEach(function(g){
+    g.stages = Array.isArray(g.stages) ? g.stages : [];
+    g.stages.forEach(function(s){
+      s.reqs = Array.isArray(s.reqs) ? s.reqs : [];
+      s.tasks = normTasks(s.tasks);
+      s.reqs.forEach(function(r){ r.tasks = normTasks(r.tasks); });
+    });
+  });
+  if (!p.sugg) p.sugg = {};
+  return p;
 }
 
 /* ---------- persistence ---------- */
@@ -386,10 +519,17 @@ function suggestions(){
 function findSugg(b){
   return suggestions().filter(function(x){ return x.p.id === b.dataset.id && x.s === b.dataset.sd; })[0];
 }
+function shiftDates(p, n){
+  if (p.exam) p.exam = addYears(p.exam, n);
+  eachTask(p, function(k){
+    if (k.kind === "once" && k.date) k.date = addYears(k.date, n);
+    if (k.kind === "text" && k.deadline) k.deadline = addYears(k.deadline, n);
+  });
+}
 function copyPlan(sg){
   var c = JSON.parse(JSON.stringify(sg.p));
   c.id = uid(); c.start = sg.s; c.end = sg.e; c.sugg = {};
-  if (c.exam) c.exam = addYears(c.exam, sg.n);
+  shiftDates(c, sg.n);
   return c;
 }
 function suggHTML(list){
@@ -424,31 +564,124 @@ function homeHTML(){
   return html;
 }
 
-function newStage(){ return {title: "", reqs: [{text: "", note: ""}]}; }
+/* ----- Tasks tab ----- */
+function tasksHTML(){
+  var items = [], t0 = today();
+  state.plans.forEach(function(p){
+    eachTask(p, function(k, ctx){ if (k.text) items.push({p: p, k: k, ctx: ctx}); });
+  });
+  var h = '<div class="legend">';
+  Object.keys(FREQ).forEach(function(f){ h += '<span class="tbadge" style="background:' + FREQ[f].c + '">' + FREQ[f].l + '</span>'; });
+  h += '<span class="tbadge" style="background:' + KIND_COL.once + '">One time</span><span class="tbadge" style="background:' + KIND_COL.text + '">Text</span></div>';
+  h += '<div class="seg c3">';
+  [7, 14, 30].forEach(function(n){
+    h += '<button class="' + (taskRange === n ? "on" : "") + '" data-act="trange" data-v="' + n + '">' + n + ' days</button>';
+  });
+  h += '</div>';
+  if (!items.length) {
+    return h + '<div class="welcome"><h2>No tasks yet</h2><p>Add tasks when you create or edit a plan. You can attach them to the plan, a stage or a requirement.</p></div>';
+  }
+  function row(x, dayLabel){
+    var col = tkColor(x.k), tm = x.k.time ? fmtTime(x.k.time) : (x.k.kind === "text" && !x.k.deadline ? "Anytime" : "All day");
+    var sub = '<span class="pdot" style="background:' + T(x.p.type).bg + '"></span>' + esc(x.p.name) + (x.ctx.label ? " › " + esc(x.ctx.label) : "");
+    return '<button class="titem" data-act="open" data-id="' + esc(x.p.id) + '" style="border-left-color:' + col + '">' +
+      '<div class="ttime">' + tm + '</div><div class="tbody"><div class="ttx">' + esc(x.k.text) + '</div><div class="tsub">' + sub + '</div></div>' +
+      '<span class="tbadge" style="background:' + col + '">' + tkLabel(x.k) + '</span></button>';
+  }
+  for (var i = 0; i < taskRange; i++) {
+    var date = addDays(t0, i);
+    var list = items.filter(function(x){ return occursOn(x.k, date, x.p); });
+    if (!list.length && i > 0) continue;
+    list.sort(function(a, b){
+      var ta = a.k.time || "", tb = b.k.time || "";
+      if (ta !== tb) return ta < tb ? -1 : 1;
+      return a.p.name < b.p.name ? -1 : 1;
+    });
+    h += '<div class="tday' + (i === 0 ? " today" : "") + '">' + (i === 0 ? "Today · " : i === 1 ? "Tomorrow · " : "") + fmtDay(date) + '</div>';
+    if (!list.length) h += '<div class="empty">Nothing scheduled today.</div>';
+    list.forEach(function(x){ h += row(x); });
+  }
+  var anytime = items.filter(function(x){
+    return x.k.kind === "text" && !x.k.deadline && statusOf(win(x.p)) !== "done";
+  });
+  if (anytime.length) {
+    h += '<div class="tday">No date · Text tasks</div>';
+    anytime.forEach(function(x){ h += row(x); });
+  }
+  return h;
+}
+
+/* ----- Create form ----- */
+function newReq(){ return {text: "", note: "", tasks: []}; }
+function newStage(){ return {title: "", reqs: [newReq()], tasks: []}; }
 function newGoal(){ return {text: "", stages: [newStage()]}; }
 function newDraft(){
-  return {name: "", start: today(), end: "", goals: [newGoal()], tasks: [""], exam: "", type: "Knowledge"};
+  return {name: "", start: today(), end: "", goals: [newGoal()], tasks: [], exam: "", type: "Knowledge"};
 }
 function draftFrom(p){
   var goals = (p.goals || []).map(function(g){
     var stages = (g.stages || []).map(function(s){
-      var reqs = (s.reqs && s.reqs.length ? s.reqs : [{text: "", note: ""}]).map(function(r){ return {text: r.text, note: r.note}; });
-      return {title: s.title || "", reqs: reqs};
+      var reqs = (s.reqs && s.reqs.length ? s.reqs : [newReq()]).map(function(r){
+        return {text: r.text || "", note: r.note || "", tasks: normTasks(r.tasks)};
+      });
+      return {title: s.title || "", reqs: reqs, tasks: normTasks(s.tasks)};
     });
     if (!stages.length) stages.push(newStage());
     return {text: g.text || "", stages: stages};
   });
   if (!goals.length) goals.push(newGoal());
-  return {id: p.id, name: p.name, start: p.start, end: p.end, goals: goals,
-    tasks: (p.tasks && p.tasks.length ? p.tasks : [""]).slice(), exam: p.exam || "", type: p.type};
+  return {id: p.id, name: p.name, start: p.start, end: p.end, goals: goals, tasks: normTasks(p.tasks), exam: p.exam || "", type: p.type};
 }
 
 var ARROW = '<div class="arr"><svg viewBox="0 0 24 34" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v26M5 21l7 9 7-9"/></svg></div>';
 
+function tAt(tp, g, s, r, t){
+  return ' data-tp="' + tp + '"' + (g != null ? ' data-g="' + g + '"' : '') + (s != null ? ' data-s="' + s + '"' : '') + (r != null ? ' data-r="' + r + '"' : '') + ' data-t="' + t + '"';
+}
+function tListAt(tp, g, s, r){
+  return ' data-tp="' + tp + '"' + (g != null ? ' data-g="' + g + '"' : '') + (s != null ? ' data-s="' + s + '"' : '') + (r != null ? ' data-r="' + r + '"' : '');
+}
+function taskEditor(k, tp, g, s, r, t){
+  var at = tAt(tp, g, s, r, t);
+  var h = '<div class="tk"><div class="tkt"><input type="text"' + at + ' data-tk="text" value="' + esc(k.text) + '" placeholder="Task">' +
+    '<button class="x" data-act="deltask"' + at + ' aria-label="Remove task">×</button></div><div class="kinds">';
+  [["text", "Text"], ["once", "One time"], ["repeat", "Recurring"]].forEach(function(o){
+    h += '<button class="kb' + (k.kind === o[0] ? " on" : "") + '" data-act="tkind"' + at + ' data-v="' + o[0] + '">' + o[1] + '</button>';
+  });
+  h += '</div>';
+  if (k.kind === "text") {
+    h += '<div class="tf"><label>Deadline <small>(optional)</small></label><input type="date"' + at + ' data-tk="deadline" value="' + esc(k.deadline) + '"></div>';
+  } else if (k.kind === "once") {
+    h += '<div class="tf2"><div class="tf"><label>Date</label><input type="date"' + at + ' data-tk="date" value="' + esc(k.date) + '"></div>' +
+      '<div class="tf"><label>Time <small>(optional)</small></label><input type="time"' + at + ' data-tk="time" value="' + esc(k.time) + '"></div></div>';
+  } else {
+    h += '<div class="kinds">';
+    Object.keys(FREQ).forEach(function(f){
+      h += '<button class="kb' + (k.freq === f ? " on" : "") + '" data-act="tfreq"' + at + ' data-v="' + f + '">' + FREQ[f].l + '</button>';
+    });
+    h += '</div>';
+    if (k.freq === "weekly") {
+      h += '<div class="dayrow">';
+      DAYS.forEach(function(d, i){ h += '<button class="dchip' + (k.days.indexOf(i) >= 0 ? " on" : "") + '" data-act="tday"' + at + ' data-d="' + i + '">' + d + '</button>'; });
+      h += '</div>';
+    }
+    if (k.freq === "monthly") h += '<div class="tf"><label>Day of the month</label><input type="number" min="1" max="31"' + at + ' data-tk="dom" value="' + k.dom + '"></div>';
+    if (k.freq === "yearly") h += '<div class="tf"><label>Date each year</label><input type="date"' + at + ' data-tk="ymd" value="' + esc(k.ymd) + '"></div>';
+    h += '<div class="tf"><label>Time <small>(optional)</small></label><input type="time"' + at + ' data-tk="time" value="' + esc(k.time) + '"></div>';
+  }
+  return h + '</div>';
+}
+function taskBlock(list, tp, g, s, r, addLabel){
+  var h = "";
+  list.forEach(function(k, t){ h += taskEditor(k, tp, g, s, r, t); });
+  return h + '<button class="add sm" data-act="addtask"' + tListAt(tp, g, s, r) + '>+ ' + addLabel + '</button>';
+}
+
 function reqCard(r, gi, si, ri){
   var at = ' data-g="' + gi + '" data-s="' + si + '" data-r="' + ri + '"';
   return '<div class="req"><div class="top"><input type="text"' + at + ' data-rk="text" value="' + esc(r.text) + '" placeholder="Requirement"><button class="x" data-act="delreq"' + at + ' aria-label="Remove requirement">×</button></div>' +
-    '<textarea' + at + ' data-rk="note" rows="2" placeholder="Note: how will I meet this?">' + esc(r.note) + '</textarea></div>';
+    '<textarea' + at + ' data-rk="note" rows="2" placeholder="Note: how will I meet this?">' + esc(r.note) + '</textarea>' +
+    '<div class="sublbl">Tasks for this requirement</div>' + taskBlock(r.tasks, "req", gi, si, ri, "Add task to this requirement") + '</div>';
 }
 function goalForm(g, gi){
   var n = draft.goals.length;
@@ -465,7 +698,8 @@ function goalForm(g, gi){
       '<button class="mv" data-act="stdown"' + at + (si === g.stages.length - 1 ? " disabled" : "") + ' aria-label="Move stage down">↓</button>' +
       '<button class="x" data-act="delstage"' + at + ' aria-label="Remove stage">×</button></div>';
     s.reqs.forEach(function(r, ri){ h += reqCard(r, gi, si, ri); });
-    h += '<button class="add sm" data-act="addreq"' + at + '>+ Add requirement</button></div>';
+    h += '<button class="add sm" data-act="addreq"' + at + '>+ Add requirement</button>';
+    h += '<div class="sublbl">Tasks for this stage</div>' + taskBlock(s.tasks, "stage", gi, si, null, "Add task to this stage") + '</div>';
   });
   h += '<div style="margin-top:.6rem"><button class="add" data-act="addstage" data-g="' + gi + '">↓ Add next stage</button></div></div>';
   return h;
@@ -481,12 +715,9 @@ function formHTML(){
   h += '<div class="lbl">Goals</div>';
   d.goals.forEach(function(g, gi){ h += goalForm(g, gi); });
   h += '<button class="add" data-act="addgoal">+ Add another goal</button>';
-  h += '<div class="lbl" style="margin-top:1.1rem">Tasks</div>';
-  d.tasks.forEach(function(t, i){
-    h += '<div class="task"><span class="dot"></span><input type="text" data-ti="' + i + '" value="' + esc(t) + '" placeholder="Task"><button class="x" data-act="deltask" data-i="' + i + '" aria-label="Remove task">×</button></div>';
-  });
-  h += '<button class="add" data-act="addtask">+ Add task</button>';
-  h += '<div class="field" style="margin-top:1.1rem"><label>Exam date <small style="text-transform:none;letter-spacing:0">(optional)</small></label><input type="date" data-k="exam" value="' + esc(d.exam) + '"></div>';
+  h += '<div class="lbl" style="margin-top:1.1rem">Tasks for the whole plan</div>';
+  h += taskBlock(d.tasks, "plan", null, null, null, "Add task");
+  h += '<div class="field" style="margin-top:1.1rem"><label>Exam date <small>(optional)</small></label><input type="date" data-k="exam" value="' + esc(d.exam) + '"></div>';
   h += '<div class="lbl">Type</div><div class="types">';
   Object.keys(TYPES).forEach(function(k){
     var t = TYPES[k];
@@ -499,7 +730,15 @@ function formHTML(){
   return h;
 }
 
+/* ----- Plan detail ----- */
 function blk(title, inner){ return '<div class="blk"><h3>' + title + '</h3>' + inner + '</div>'; }
+function taskLines(list){
+  var rows = (list || []).filter(function(k){ return k.text; });
+  if (!rows.length) return "";
+  return '<div class="tls">' + rows.map(function(k){
+    return '<div class="tl"><span class="tbadge" style="background:' + tkColor(k) + '">' + tkLabel(k) + '</span><div><b>' + esc(k.text) + '</b><small>' + esc(taskDesc(k)) + '</small></div></div>';
+  }).join("") + '</div>';
+}
 
 function detailHTML(p){
   var t = T(p.type), w = win(p), st = statusOf(w);
@@ -511,15 +750,19 @@ function detailHTML(p){
     if (g.text) inner += '<p class="goalhead"><b>' + nl(esc(g.text)) + '</b></p>';
     if (g.stages && g.stages.length) {
       inner += '<div class="flow">' + g.stages.map(function(s, si){
-        return (si > 0 ? ARROW : "") + '<div class="stg"><div class="sb">Stage ' + (si + 1) + (s.title ? " · " + esc(s.title) : "") + '</div>' +
+        var box = '<div class="stg"><div class="sb">Stage ' + (si + 1) + (s.title ? " · " + esc(s.title) : "") + '</div>' +
           s.reqs.map(function(r){
-            return '<div class="rq"><b>' + esc(r.text || "Untitled requirement") + '</b>' + (r.note ? '<div class="how">' + nl(esc(r.note)) + '</div>' : "") + '</div>';
-          }).join("") + '</div>';
+            return '<div class="rq"><b>' + esc(r.text || "Untitled requirement") + '</b>' + (r.note ? '<div class="how">' + nl(esc(r.note)) + '</div>' : "") + taskLines(r.tasks) + '</div>';
+          }).join("");
+        var st2 = taskLines(s.tasks);
+        if (st2) box += '<div class="sb2">Stage tasks</div>' + st2;
+        return (si > 0 ? ARROW : "") + box + '</div>';
       }).join("") + '</div>';
     }
     h += blk(p.goals.length > 1 ? "Goal " + (gi + 1) : "Goal", inner);
   });
-  if (p.tasks && p.tasks.length) h += blk("Tasks", "<ul>" + p.tasks.map(function(x){ return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>");
+  var pt = taskLines(p.tasks);
+  if (pt) h += blk("Tasks", pt);
   if (p.exam) {
     var ex = p.exam, d = diff(ex, today());
     var when = d > 0 ? "in " + pl(d, "day") : d === 0 ? "today" : pl(-d, "day") + " ago";
@@ -559,6 +802,8 @@ function settingsHTML(){
     '<button class="btn" style="margin-top:0" data-act="backup">Save backup</button>' +
     '<button class="btn ghost" data-act="restore">Restore from backup</button>' +
     '<input type="file" id="restoreFile" accept=".json,application/json" hidden></div>';
+  h += '<div class="opt"><h3>Calendar reminders</h3><p class="bk">Put your tasks and exam dates into your phone calendar. They show up in your notifications on time, even when the app is closed. Open the saved file and choose your calendar.</p>' +
+    '<button class="btn" style="margin-top:0" data-act="ics">Save to calendar</button></div>';
   h += '<div class="sync" id="syncMsg">' + syncText() + '</div>';
   return h;
 }
@@ -583,12 +828,13 @@ function render(keep){
   var plan = route.id ? state.plans.filter(function(p){ return p.id === route.id; })[0] : null;
   if (route.name === "detail" && !plan) route = {name: "home", id: null};
   if (route.name === "home") { title = "My plans"; html = homeHTML(); }
+  else if (route.name === "tasks") { title = "Tasks"; html = tasksHTML(); tab = "tasks"; }
   else if (route.name === "create") { title = draft && draft.id ? "Edit plan" : "New plan"; html = formHTML(); tab = "create"; back = !!(draft && draft.id); }
   else if (route.name === "settings") { title = "Settings"; html = settingsHTML(); tab = "settings"; }
   else if (route.name === "detail") { title = plan.name; html = detailHTML(plan); back = true; }
   $("#title").textContent = title;
   $("#backBtn").hidden = !back;
-  ["create", "home", "settings"].forEach(function(k){ $("#tab-" + k).classList.toggle("on", k === tab); });
+  ["create", "tasks", "home", "settings"].forEach(function(k){ $("#tab-" + k).classList.toggle("on", k === tab); });
   view.innerHTML = html;
   view.scrollTop = keep ? st : 0;
   var m = $("#modal");
@@ -609,6 +855,33 @@ function toast(msg){
   setTimeout(function(){ t.classList.remove("show"); }, 1700);
 }
 
+/* ---------- task list lookup for the form ---------- */
+function taskList(ds){
+  if (ds.tp === "plan") return draft.tasks;
+  var s = draft.goals[+ds.g].stages[+ds.s];
+  if (ds.tp === "stage") { s.tasks = s.tasks || []; return s.tasks; }
+  var r = s.reqs[+ds.r]; r.tasks = r.tasks || []; return r.tasks;
+}
+function taskSel(ds, i){
+  return '[data-tp="' + ds.tp + '"]' + (ds.g !== undefined ? '[data-g="' + ds.g + '"]' : '') + (ds.s !== undefined ? '[data-s="' + ds.s + '"]' : '') +
+    (ds.r !== undefined ? '[data-r="' + ds.r + '"]' : '') + '[data-t="' + i + '"][data-tk="text"]';
+}
+function defaultDate(){
+  var s = (draft && draft.start) || today(), t = today();
+  return s < t ? t : s;
+}
+function finTasks(list, startDate){
+  return (list || []).filter(function(k){ return k.text.trim(); }).map(function(k){
+    var t = normTask(k); t.text = k.text.trim();
+    if (t.kind === "once" && !t.date) t.date = startDate;
+    if (t.kind === "repeat") {
+      if (t.freq === "weekly" && !t.days.length) t.days = [dowOf(startDate)];
+      if (t.freq === "yearly" && !t.ymd) t.ymd = startDate;
+    }
+    return t;
+  });
+}
+
 /* ---------- actions ---------- */
 function savePlan(){
   var d = draft; errors = {};
@@ -621,16 +894,19 @@ function savePlan(){
     var first = $("#view .err"); if (first && first.scrollIntoView) first.scrollIntoView({block: "center"});
     return;
   }
+  var sd = d.start;
   var goals = d.goals.map(function(g){
     var stages = g.stages.map(function(s){
-      return {title: s.title.trim(), reqs: s.reqs.filter(function(r){ return r.text.trim() || r.note.trim(); }).map(function(r){ return {text: r.text.trim(), note: r.note.trim()}; })};
-    }).filter(function(s){ return s.title || s.reqs.length; });
+      var reqs = s.reqs.map(function(r){
+        return {text: r.text.trim(), note: r.note.trim(), tasks: finTasks(r.tasks, sd)};
+      }).filter(function(r){ return r.text || r.note || r.tasks.length; });
+      return {title: s.title.trim(), reqs: reqs, tasks: finTasks(s.tasks, sd)};
+    }).filter(function(s){ return s.title || s.reqs.length || s.tasks.length; });
     return {text: g.text.trim(), stages: stages};
   }).filter(function(g){ return g.text || g.stages.length; });
   var plan = {
     id: d.id || uid(), name: d.name.trim(), start: d.start, end: d.end, goals: goals,
-    tasks: d.tasks.map(function(t){ return t.trim(); }).filter(Boolean),
-    exam: d.exam || "", type: d.type, sugg: {}
+    tasks: finTasks(d.tasks, sd), exam: d.exam || "", type: d.type, sugg: {}
   };
   var idx = -1;
   state.plans.forEach(function(p, i){ if (p.id === plan.id) { idx = i; plan.sugg = p.sugg || {}; } });
@@ -647,7 +923,7 @@ function savePlan(){
 
 document.addEventListener("click", function(e){
   var b = e.target.closest("[data-act]"); if (!b) return;
-  var a = b.dataset.act, v = b.dataset.v, i = +b.dataset.i, g = +b.dataset.g, s = +b.dataset.s, r = +b.dataset.r;
+  var a = b.dataset.act, v = b.dataset.v, i = +b.dataset.i, g = +b.dataset.g, s = +b.dataset.s, r = +b.dataset.r, tt = +b.dataset.t;
   if (a === "tab") {
     if (v === "create") { if (route.name !== "create") { draft = newDraft(); route = {name: "create", id: null}; errors = {}; render(false); } }
     else go(v);
@@ -680,11 +956,39 @@ document.addEventListener("click", function(e){
     render(true);
   }
   else if (a === "addreq") {
-    var rq = draft.goals[g].stages[s].reqs; rq.push({text: "", note: ""});
+    var rq = draft.goals[g].stages[s].reqs; rq.push(newReq());
     focusSel = '[data-g="' + g + '"][data-s="' + s + '"][data-r="' + (rq.length - 1) + '"][data-rk="text"]'; render(true);
   }
-  else if (a === "delreq") { var dr = draft.goals[g].stages[s].reqs; dr.splice(r, 1); if (!dr.length) dr.push({text: "", note: ""}); render(true); }
+  else if (a === "delreq") { var dr = draft.goals[g].stages[s].reqs; dr.splice(r, 1); if (!dr.length) dr.push(newReq()); render(true); }
+  else if (a === "addtask") {
+    var tl = taskList(b.dataset); tl.push(newTask());
+    focusSel = taskSel(b.dataset, tl.length - 1); render(true);
+  }
+  else if (a === "deltask") { taskList(b.dataset).splice(tt, 1); render(true); }
+  else if (a === "tkind") {
+    var k1 = taskList(b.dataset)[tt]; k1.kind = v;
+    if (v === "once" && !k1.date) k1.date = defaultDate();
+    if (v === "repeat") {
+      if (!k1.days.length) k1.days = [dowOf(defaultDate())];
+      if (!k1.ymd) k1.ymd = defaultDate();
+      if (k1.dom === 1) k1.dom = +defaultDate().split("-")[2];
+    }
+    render(true);
+  }
+  else if (a === "tfreq") { taskList(b.dataset)[tt].freq = v; render(true); }
+  else if (a === "tday") {
+    var k2 = taskList(b.dataset)[tt], di = +b.dataset.d, at2 = k2.days.indexOf(di);
+    if (at2 >= 0) k2.days.splice(at2, 1); else k2.days.push(di);
+    render(true);
+  }
+  else if (a === "trange") { taskRange = +v; render(true); }
+  else if (a === "type") { draft.type = v; render(true); }
+  else if (a === "save") savePlan();
+  else if (a === "theme") { state.settings.theme = v; applySettings(); commit(); render(true); }
+  else if (a === "fs") { state.settings.fs = +v; applySettings(); commit(); render(true); }
+  else if (a === "font") { state.settings.font = v; applySettings(); commit(); render(true); }
   else if (a === "backup") doBackup();
+  else if (a === "ics") doCalendar();
   else if (a === "restore") { var rf = $("#restoreFile"); if (rf) rf.click(); }
   else if (a === "confirmrestore") {
     var rs = modal.restore, rsn = rs.settings || {};
@@ -706,40 +1010,38 @@ document.addEventListener("click", function(e){
     var se = findSugg(b);
     if (se) {
       draft = draftFrom(se.p); draft.id = undefined; draft.start = se.s; draft.end = se.e;
-      if (draft.exam) draft.exam = addYears(draft.exam, se.n);
+      shiftDates(draft, se.n);
       draft.from = se.p.id; draft.fromS = se.s;
       route = {name: "create", id: null}; errors = {}; render(false);
     }
   }
-  else if (a === "addtask") { draft.tasks.push(""); focusSel = '[data-ti="' + (draft.tasks.length - 1) + '"]'; render(true); }
-  else if (a === "deltask") { draft.tasks.splice(i, 1); if (!draft.tasks.length) draft.tasks.push(""); render(true); }
-  else if (a === "type") { draft.type = v; render(true); }
-  else if (a === "save") savePlan();
-  else if (a === "theme") { state.settings.theme = v; applySettings(); commit(); render(true); }
-  else if (a === "fs") { state.settings.fs = +v; applySettings(); commit(); render(true); }
-  else if (a === "font") { state.settings.font = v; applySettings(); commit(); render(true); }
 });
 
 function onInput(e){
-  var t = e.target; if (!draft) return;
-  if (t.dataset.k) { draft[t.dataset.k] = t.type === "checkbox" ? t.checked : t.value; }
+  var t = e.target; if (!draft || !t.dataset) return;
+  if (t.dataset.tk) {
+    var k = taskList(t.dataset)[+t.dataset.t]; if (!k) return;
+    var f = t.dataset.tk;
+    if (f === "dom") k.dom = Math.max(1, Math.min(31, parseInt(t.value, 10) || 1));
+    else k[f] = t.value;
+  }
+  else if (t.dataset.k) { draft[t.dataset.k] = t.value; }
   else if (t.dataset.g !== undefined) {
     var gg = draft.goals[+t.dataset.g];
     if (t.dataset.gk) gg.text = t.value;
     else if (t.dataset.sk) gg.stages[+t.dataset.s].title = t.value;
     else if (t.dataset.rk) gg.stages[+t.dataset.s].reqs[+t.dataset.r][t.dataset.rk] = t.value;
   }
-  else if (t.dataset.ti !== undefined) { draft.tasks[+t.dataset.ti] = t.value; }
 }
 document.addEventListener("input", onInput);
 document.addEventListener("change", onInput);
 document.addEventListener("keydown", function(e){
   var t = e.target;
-  if (e.key === "Enter" && draft && t.dataset && t.dataset.ti !== undefined) {
+  if (e.key === "Enter" && draft && t.dataset && t.dataset.tk === "text") {
     e.preventDefault();
-    var i = +t.dataset.ti;
-    draft.tasks.splice(i + 1, 0, "");
-    focusSel = '[data-ti="' + (i + 1) + '"]';
+    var list = taskList(t.dataset), i = +t.dataset.t;
+    list.splice(i + 1, 0, newTask());
+    focusSel = taskSel(t.dataset, i + 1);
     render(true);
   }
 });
@@ -748,13 +1050,12 @@ document.addEventListener("visibilitychange", function(){
 });
 
 /* ---------- backup / restore ---------- */
-var DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+function cleanTasks(a){ return normTasks(a).filter(function(k){ return k.text; }); }
 function cleanPlan(p){
   var s = function(x){ return typeof x === "string" ? x : ""; };
   var c = {id: p.id, name: s(p.name), start: p.start, end: p.end,
     type: Object.prototype.hasOwnProperty.call(TYPES, p.type) ? p.type : "Other",
-    exam: DATE_RE.test(p.exam || "") ? p.exam : "", tasks: [], goals: [], sugg: {}};
-  if (Array.isArray(p.tasks)) c.tasks = p.tasks.map(s).filter(Boolean);
+    exam: DATE_RE.test(p.exam || "") ? p.exam : "", tasks: cleanTasks(p.tasks), goals: [], sugg: {}};
   var goalsIn = Array.isArray(p.goals) ? p.goals : ((p.goal || (p.reqs && p.reqs.length)) ? [{text: p.goal, stages: [{title: "", reqs: p.reqs}]}] : []);
   goalsIn.forEach(function(g){
     if (!g || typeof g !== "object") return;
@@ -762,31 +1063,117 @@ function cleanPlan(p){
     (Array.isArray(g.stages) ? g.stages : []).forEach(function(st){
       if (!st || typeof st !== "object") return;
       var reqs = [];
-      (Array.isArray(st.reqs) ? st.reqs : []).forEach(function(r){ if (r && typeof r === "object") reqs.push({text: s(r.text), note: s(r.note)}); });
-      stages.push({title: s(st.title), reqs: reqs});
+      (Array.isArray(st.reqs) ? st.reqs : []).forEach(function(r){
+        if (r && typeof r === "object") reqs.push({text: s(r.text), note: s(r.note), tasks: cleanTasks(r.tasks)});
+      });
+      stages.push({title: s(st.title), reqs: reqs, tasks: cleanTasks(st.tasks)});
     });
     c.goals.push({text: s(g.text), stages: stages});
   });
   if (p.sugg && typeof p.sugg === "object") Object.keys(p.sugg).forEach(function(k){ if (DATE_RE.test(k)) c.sugg[k] = "done"; });
   return c;
 }
-function doBackup(){
-  var json = JSON.stringify(snapshotData(), null, 2), name = "season-plans-backup-" + today() + ".json";
+function saveFile(name, data, mime, okMsg){
   if (!(window.claude && window.claude.use)) {
     var a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([json], {type: "application/json"}));
+    a.href = URL.createObjectURL(new Blob([data], {type: mime}));
     a.download = name; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1500);
-    toast("Backup saved");
+    toast(okMsg);
     return;
   }
   window.claude.use("downloads").then(function(dl){
-    if (!dl) { toast("Backup isn't available in this view"); return; }
-    return dl.save({filename: name, data: json}).then(function(){ toast("Backup saved"); }, function(err){
+    if (!dl) { toast("Saving isn't available in this view"); return; }
+    return dl.save({filename: name, data: data}).then(function(){ toast(okMsg); }, function(err){
       if (err && err.code === "declined") return;
-      toast("Couldn't save the backup");
+      toast("Couldn't save the file");
     });
-  }).catch(function(){ toast("Couldn't save the backup"); });
+  }).catch(function(){ toast("Couldn't save the file"); });
+}
+function doBackup(){
+  saveFile("season-plans-backup-" + today() + ".json", JSON.stringify(snapshotData(), null, 2), "application/json", "Backup saved");
+}
+
+/* ---------- calendar (.ics) ---------- */
+var ICS_DAY = ["MO","TU","WE","TH","FR","SA","SU"];
+function icsEsc(t){ return String(t || "").replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/,/g, "\\,").replace(/;/g, "\;"); }
+function icsFold(line){
+  var out = [], max = 70;
+  while (line.length > max) { out.push(line.slice(0, max)); line = " " + line.slice(max); }
+  out.push(line);
+  return out.join("\r\n");
+}
+function ymdc(d){ return d.replace(/-/g, ""); }
+function hmc(t){ return t.replace(":", "") + "00"; }
+function addMin(d, t, add){
+  var q = d.split("-"), m = t.split(":");
+  var x = new Date(Date.UTC(+q[0], +q[1] - 1, +q[2], +m[0], +m[1] + add));
+  var p2 = function(n){ return (n < 10 ? "0" : "") + n; };
+  return x.getUTCFullYear() + p2(x.getUTCMonth() + 1) + p2(x.getUTCDate()) + "T" + p2(x.getUTCHours()) + p2(x.getUTCMinutes()) + "00";
+}
+function nextDay(d){
+  var q = d.split("-"), x = new Date(Date.UTC(+q[0], +q[1] - 1, +q[2] + 1));
+  var p2 = function(n){ return (n < 10 ? "0" : "") + n; };
+  return x.getUTCFullYear() + p2(x.getUTCMonth() + 1) + p2(x.getUTCDate());
+}
+function stamp(){
+  var x = new Date(), p2 = function(n){ return (n < 10 ? "0" : "") + n; };
+  return x.getUTCFullYear() + p2(x.getUTCMonth() + 1) + p2(x.getUTCDate()) + "T" + p2(x.getUTCHours()) + p2(x.getUTCMinutes()) + p2(x.getUTCSeconds()) + "Z";
+}
+function firstDay(k, p){
+  var q = p.start.split("-"), i, x, p2 = function(n){ return (n < 10 ? "0" : "") + n; };
+  for (i = 0; i < 400; i++) {
+    x = new Date(Date.UTC(+q[0], +q[1] - 1, +q[2] + i));
+    var d = x.getUTCFullYear() + "-" + p2(x.getUTCMonth() + 1) + "-" + p2(x.getUTCDate());
+    if (d > p.end) return null;
+    if (occursOn(k, d, p)) return d;
+  }
+  return null;
+}
+function buildICS(){
+  var L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Season Plans//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:Season Plans"];
+  var now = stamp(), count = 0;
+  function add(uid, title, desc, day, time, rrule){
+    var e = ["BEGIN:VEVENT", "UID:" + uid + "@seasonplans", "DTSTAMP:" + now, "SUMMARY:" + icsEsc(title), "DESCRIPTION:" + icsEsc(desc)];
+    if (time) {
+      e.push("DTSTART:" + ymdc(day) + "T" + hmc(time));
+      e.push("DTEND:" + addMin(day, time, 30));
+    } else {
+      e.push("DTSTART;VALUE=DATE:" + ymdc(day));
+      e.push("DTEND;VALUE=DATE:" + nextDay(day));
+    }
+    if (rrule) e.push("RRULE:" + rrule);
+    e.push("BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + icsEsc(title), "TRIGGER:" + (time ? "PT0S" : "PT9H"), "END:VALARM", "END:VEVENT");
+    e.forEach(function(x){ L.push(icsFold(x)); });
+    count++;
+  }
+  state.plans.forEach(function(p){
+    if (!p.start || !p.end) return;
+    if (p.exam) add(p.id + "-exam", "Exam: " + p.name, "Season Plans · " + p.name, p.exam, "", "");
+    var n = 0;
+    eachTask(p, function(k, where){
+      n++;
+      if (!k.text) return;
+      var title = k.text, desc = "Season Plans · " + p.name + (where.label ? " · " + where.label : ""), uid = p.id + "-t" + n;
+      if (k.kind === "text") { if (k.deadline) add(uid, "Deadline: " + title, desc, k.deadline, "", ""); return; }
+      if (k.kind === "once") { if (k.date) add(uid, title, desc, k.date, k.time, ""); return; }
+      var day = firstDay(k, p);
+      if (!day) return;
+      var until = k.time ? ymdc(p.end) + "T235959" : ymdc(p.end), r;
+      if (k.freq === "daily") r = "FREQ=DAILY";
+      else if (k.freq === "weekly") r = "FREQ=WEEKLY;BYDAY=" + k.days.slice().sort().map(function(i){ return ICS_DAY[i]; }).join(",");
+      else if (k.freq === "monthly") r = "FREQ=MONTHLY;BYMONTHDAY=" + k.dom;
+      else r = "FREQ=YEARLY";
+      add(uid, title, desc, day, k.time, r + ";UNTIL=" + until);
+    });
+  });
+  L.push("END:VCALENDAR");
+  return {text: L.join("\r\n") + "\r\n", count: count};
+}
+function doCalendar(){
+  var r = buildICS();
+  if (!r.count) { toast("No dated tasks to add yet"); return; }
+  saveFile("season-plans-calendar.ics", r.text, "text/calendar", "Calendar file saved");
 }
 document.addEventListener("change", function(e){
   var t = e.target;
@@ -800,7 +1187,7 @@ document.addEventListener("change", function(e){
       var seen = {}, plans = [];
       o.plans.forEach(function(p){
         if (p && typeof p.id === "string" && typeof p.name === "string" && DATE_RE.test(p.start) && DATE_RE.test(p.end) && !seen[p.id]) {
-          seen[p.id] = 1; plans.push(cleanPlan(p));
+          seen[p.id] = 1; plans.push(migrate(cleanPlan(p)));
         }
       });
       modal = {restore: {plans: plans, settings: (o.settings && typeof o.settings === "object") ? o.settings : {}}};
