@@ -1,0 +1,17 @@
+{
+  "name": "Season Plans",
+  "short_name": "Plans",
+  "description": "Yearly, season-based plans with goals, requirement flows and tasks.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#9edbeb",
+  "theme_color": "#9edbeb",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

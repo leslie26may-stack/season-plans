@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#9edbeb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Plans">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Season Plans</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Lora:wght@400;600;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+html{font-size:16px}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.35;overscroll-behavior:none}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+#app{height:100vh;height:100dvh;max-width:520px;margin:0 auto;display:flex;flex-direction:column;background:var(--bg);position:relative}
+@media(min-width:600px){#app{border-left:2px solid var(--line);border-right:2px solid var(--line)}}
+header{display:flex;align-items:center;gap:.5rem;padding:calc(env(safe-area-inset-top) + .9rem) 1.1rem .5rem}
+header h1{flex:1;margin:0;font-size:1.55rem;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.back{width:2.4rem;height:2.4rem;border-radius:50%;background:var(--card);display:grid;place-items:center;box-shadow:0 1px 0 var(--line)}
+.back[hidden]{display:none}
+.back svg{width:1.2rem;height:1.2rem}
+main{flex:1;overflow-y:auto;padding:.4rem 1.1rem 1.5rem;-webkit-overflow-scrolling:touch}
+nav{display:flex;background:var(--card);border-top:2px solid var(--line);border-radius:1.4rem 1.4rem 0 0;padding:.35rem .5rem calc(env(safe-area-inset-bottom) + .35rem);gap:.25rem}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:.15rem;padding:.45rem 0;border-radius:1rem;font-size:.78rem;font-weight:700;color:var(--muted)}
+nav button svg{width:1.45rem;height:1.45rem}
+nav button.on{background:var(--accent);color:var(--accent-fg)}
+
+/* home */
+.sec{margin:1rem 0 .5rem;font-size:.82rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;gap:.4rem;align-items:center}
+.sec b{background:var(--card);color:var(--text);border-radius:99px;padding:.05rem .55rem;font-size:.78rem}
+.empty{color:var(--muted);font-size:.92rem;padding:.2rem .2rem .4rem}
+.plan{display:block;width:100%;text-align:left;border-radius:1.4rem;padding:.95rem 1.1rem 1rem;margin-bottom:.7rem;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.plan .pt{font-size:1.2rem;font-weight:800;line-height:1.2}
+.plan .pm{font-size:.85rem;opacity:.9;margin-top:.15rem}
+.plan .pn{font-size:.85rem;font-weight:700;margin-top:.45rem}
+.bar{height:.4rem;border-radius:9px;background:color-mix(in srgb,currentColor 24%,transparent);margin-top:.55rem}
+.bar i{display:block;height:100%;border-radius:9px;background:currentColor}
+.welcome{background:var(--card);border-radius:1.4rem;padding:1.2rem;margin-top:.8rem;text-align:center}
+.welcome h2{margin:.1rem 0 .4rem;font-size:1.2rem}
+.welcome p{margin:0;color:var(--muted)}
+
+/* form */
+.field{margin-bottom:1rem}
+.field>label,.lbl{display:block;font-size:.82rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 .35rem .15rem}
+.lbl small{text-transform:none;letter-spacing:0;font-weight:600}
+input[type=text],input[type=date],textarea{width:100%;background:var(--card);border:2px solid var(--line);border-radius:1rem;padding:.65rem .8rem;min-height:2.8rem;outline:none}
+input:focus,textarea:focus{border-color:var(--accent)}
+textarea{resize:vertical;min-height:3.4rem}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.row2>.field{min-width:0}
+.err{color:#d6336c;font-size:.82rem;font-weight:700;margin:.3rem .2rem 0}
+.sw{display:flex;align-items:center;gap:.7rem;background:var(--card);border:2px solid var(--line);border-radius:1rem;padding:.65rem .8rem;margin-bottom:1rem}
+.sw input{width:1.3rem;height:1.3rem;accent-color:var(--accent);flex:none}
+.sw span{font-size:.92rem}
+.sw small{display:block;color:var(--muted)}
+.req{background:var(--card);border:2px solid var(--line);border-radius:1rem;padding:.55rem;margin-bottom:.55rem}
+.req .top{display:flex;gap:.4rem;margin-bottom:.4rem}
+.req input,.req textarea{border-radius:.8rem;background:var(--input);min-height:2.5rem}
+.req textarea{min-height:3rem}
+.task{display:flex;align-items:center;gap:.4rem;margin-bottom:.45rem}
+.task .dot{width:.55rem;height:.55rem;border-radius:50%;background:var(--accent);flex:none;margin:0 .2rem}
+.x{flex:none;width:2.3rem;height:2.3rem;border-radius:50%;display:grid;place-items:center;color:var(--muted);font-size:1.3rem;line-height:1}
+.add{display:inline-flex;align-items:center;gap:.35rem;padding:.5rem .9rem;border-radius:99px;background:var(--card);border:2px dashed var(--line);font-weight:700;font-size:.9rem}
+.types{display:flex;flex-wrap:wrap;gap:.5rem}
+.tchip{padding:.5rem .95rem;border-radius:99px;font-weight:800;font-size:.92rem;border:3px solid transparent}
+.tchip.on{outline:3px solid var(--text);outline-offset:1px}
+.btn{display:block;width:100%;padding:.85rem 1rem;border-radius:1.1rem;background:var(--accent);color:var(--accent-fg);font-weight:800;font-size:1.05rem;text-align:center;margin-top:.4rem}
+.btn.ghost{background:var(--card);color:var(--text);border:2px solid var(--line)}
+.btn.danger{background:#d6336c;color:#fff}
+
+/* detail */
+.hero{border-radius:1.6rem;padding:1.1rem 1.2rem 1.2rem;margin-bottom:1rem;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.hero .chip{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border:2px solid currentColor;border-radius:99px;padding:.05rem .6rem;opacity:.9}
+.hero h2{margin:.5rem 0 .2rem;font-size:1.6rem;line-height:1.15}
+.hero .sub{font-weight:800;margin-top:.4rem}
+.blk{background:var(--card);border-radius:1.3rem;padding:.8rem 1rem;margin-bottom:.8rem}
+.blk h3{margin:0 0 .4rem;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.blk p{margin:0}
+.rq{padding:.5rem 0;border-top:1px solid var(--line)}
+.rq:first-of-type{border-top:0;padding-top:0}
+.rq .how{color:var(--muted);font-size:.92rem;margin-top:.15rem}
+.rq .how b{color:var(--text)}
+.blk ul{margin:0;padding-left:1.2rem}
+.blk li{margin:.2rem 0}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:.4rem}
+.actions .btn{margin:0}
+
+/* settings */
+.opt{background:var(--card);border-radius:1.3rem;padding:.8rem 1rem;margin-bottom:.9rem}
+.opt h3{margin:0 0 .6rem;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.th{border-radius:1rem;padding:.55rem .4rem;border:3px solid transparent;font-weight:800;font-size:.85rem;text-align:center}
+.th.on{border-color:var(--text)}
+.th i{display:block;height:1.3rem;border-radius:.6rem;margin-bottom:.35rem}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem}
+.seg button{padding:.5rem 0;border-radius:.9rem;background:var(--input);border:2px solid var(--line);font-weight:800}
+.seg button.on{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.fonts button{display:block;width:100%;text-align:left;padding:.6rem .8rem;border-radius:.9rem;background:var(--input);border:2px solid var(--line);margin-bottom:.4rem;font-size:1.05rem}
+.fonts button.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--input))}
+.fonts small{color:var(--muted);font-size:.78rem;font-family:system-ui,sans-serif;margin-left:.4rem}
+.hist{display:flex;align-items:center;gap:.7rem;width:100%;text-align:left;padding:.55rem 0;border-top:1px solid var(--line)}
+.hist:first-of-type{border-top:0}
+.hist .sq{width:.9rem;height:2.4rem;border-radius:.5rem;flex:none}
+.hist b{display:block}
+.hist span{color:var(--muted);font-size:.85rem}
+.opt p.bk{margin:0 0 .6rem;color:var(--muted);font-size:.9rem}
+.sync{text-align:center;color:var(--muted);font-size:.82rem;margin:.5rem 0 0}
+
+/* goals & flow */
+.goal{background:var(--card);border:2px solid var(--line);border-radius:1.3rem;padding:.8rem;margin-bottom:.9rem}
+.ghead{display:flex;align-items:center;justify-content:space-between;margin-bottom:.4rem}
+.gn{font-weight:800;font-size:.85rem;letter-spacing:.05em;text-transform:uppercase;color:var(--accent)}
+.stage{background:var(--input);border:2px solid var(--accent);border-radius:1.1rem;padding:.6rem}
+.shead{display:flex;align-items:center;gap:.35rem;margin-bottom:.5rem}
+.badge{flex:none;background:var(--accent);color:var(--accent-fg);border-radius:99px;padding:.15rem .65rem;font-size:.75rem;font-weight:800}
+.shead input{min-width:0;min-height:2.2rem;padding:.3rem .6rem;border-radius:.7rem;background:var(--card);font-size:.9rem}
+.mv{flex:none;width:2rem;height:2rem;border-radius:50%;background:var(--card);display:grid;place-items:center;font-weight:800;color:var(--muted)}
+.mv:disabled{opacity:.3}
+.stage .req{background:var(--card)}
+.add.sm{font-size:.82rem;padding:.4rem .75rem}
+.arr{display:flex;justify-content:center;color:var(--accent);height:2.2rem;padding:.2rem 0}
+.arr svg{height:100%;width:1.6rem}
+.flow .stg{border-left:5px solid var(--accent);background:var(--input);border-radius:.9rem;padding:.55rem .8rem}
+.stg .sb{font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin-bottom:.25rem}
+.stg .rq{border-top:1px solid var(--line);padding:.45rem 0}
+.stg .sb + .rq{border-top:0;padding-top:.1rem}
+.goalhead{margin:0 0 .5rem}
+
+/* suggestions */
+.sugg{background:var(--card);border-radius:1.3rem;border-left:9px solid;padding:.8rem 1rem;margin-bottom:.7rem}
+.sugg .stt{font-weight:800;font-size:1.05rem}
+.sugg .smm{color:var(--muted);font-size:.88rem;margin:.2rem 0 .6rem}
+.sbt{display:flex;gap:.45rem;flex-wrap:wrap}
+.sbtn{padding:.45rem .9rem;border-radius:99px;background:var(--input);border:2px solid var(--line);font-weight:800;font-size:.85rem}
+.sbtn.pri{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+
+/* overlay + toast */
+#modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.45);padding:1.5rem;z-index:10}
+#modal.show{display:flex}
+.dlg{background:var(--card);border-radius:1.5rem;padding:1.2rem;width:100%;max-width:360px}
+.dlg h3{margin:0 0 .4rem;font-size:1.2rem}
+.dlg p{margin:0 0 1rem;color:var(--muted)}
+.dlg .actions{margin:0}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 5.5rem);transform:translateX(-50%);background:var(--text);color:var(--bg);padding:.55rem 1rem;border-radius:99px;font-weight:700;font-size:.9rem;z-index:11;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div id="app">
+  <header><button class="back" id="backBtn" data-act="back" aria-label="Back" hidden></button><h1 id="title"></h1></header>
+  <main id="view"></main>
+  <nav>
+    <button data-act="tab" data-v="create" id="tab-create"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Create</button>
+    <button data-act="tab" data-v="home" id="tab-home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Home</button>
+    <button data-act="tab" data-v="settings" id="tab-settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Settings</button>
+  </nav>
+</div>
+<div id="modal"></div>
+<div id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- constants ---------- */
+var KEY = "season-plans-v1";
+var FS = [14, 16, 18, 20];
+var FS_LABEL = ["Small", "Medium", "Large", "Huge"];
+
+var TYPES = {
+  Knowledge: {bg: "#FFC90E", fg: "#2a2100"},
+  Muscle:    {bg: "#E5534B", fg: "#ffffff"},
+  Socials:   {bg: "#8B5CF6", fg: "#ffffff"},
+  Diet:      {bg: "#22B14C", fg: "#ffffff"},
+  Rest:      {bg: "#3B82F6", fg: "#ffffff"},
+  Money:     {bg: "#14A3A3", fg: "#ffffff"},
+  Creative:  {bg: "#EC4899", fg: "#ffffff"},
+  Other:     {bg: "#6B7280", fg: "#ffffff"}
+};
+
+var THEMES = {
+  sky:     {name: "Sky",      sw: "#9edbeb", v: {"--bg":"#9edbeb","--card":"#ffffff","--input":"#f3fbfd","--text":"#0f2a33","--muted":"#4d6b76","--accent":"#0e7490","--accent-fg":"#ffffff","--line":"rgba(15,42,51,.28)"}},
+  light:   {name: "Light",    sw: "#f3f3f6", v: {"--bg":"#f1f1f5","--card":"#ffffff","--input":"#f7f7fa","--text":"#1c1c1e","--muted":"#6b6b73","--accent":"#3b5bdb","--accent-fg":"#ffffff","--line":"rgba(28,28,30,.16)"}},
+  dark:    {name: "Dark",     sw: "#1b1f27", v: {"--bg":"#121418","--card":"#1e2229","--input":"#262b34","--text":"#eceef2","--muted":"#9aa1ad","--accent":"#7aa2ff","--accent-fg":"#0b1020","--line":"rgba(236,238,242,.18)"}},
+  sunset:  {name: "Sunset",   sw: "#ffcfa6", v: {"--bg":"#ffd8b8","--card":"#fff8f1","--input":"#fff1e4","--text":"#3a1d0f","--muted":"#8a5a40","--accent":"#d9480f","--accent-fg":"#ffffff","--line":"rgba(58,29,15,.26)"}},
+  forest:  {name: "Forest",   sw: "#b4dfbd", v: {"--bg":"#bfe3c6","--card":"#f6fcf7","--input":"#eaf7ed","--text":"#12301b","--muted":"#4a6b53","--accent":"#2b8a3e","--accent-fg":"#ffffff","--line":"rgba(18,48,27,.26)"}},
+  blossom: {name: "Blossom",  sw: "#f8bfd6", v: {"--bg":"#fbd0e1","--card":"#fff7fb","--input":"#ffeaf3","--text":"#3a1226","--muted":"#8a4a69","--accent":"#c2255c","--accent-fg":"#ffffff","--line":"rgba(58,18,38,.26)"}}
+};
+
+var FONTS = {
+  clean:   {name: "Clean",        stack: 'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif'},
+  rounded: {name: "Rounded",      stack: 'Nunito,system-ui,sans-serif'},
+  serif:   {name: "Serif",        stack: 'Lora,Georgia,serif'},
+  hand:    {name: "Handwritten",  stack: 'Caveat,"Comic Sans MS",cursive'},
+  mono:    {name: "Typewriter",   stack: 'ui-monospace,Menlo,Consolas,monospace'}
+};
+
+/* ---------- state ---------- */
+var state = {v: 1, plans: [], settings: {theme: "sky", fs: 1, font: "clean"}};
+var route = {name: "home", id: null};
+var draft = null;
+var errors = {};
+var modal = null;
+var focusSel = null;
+var dirty = false;
+var syncState = "local";
+var lastDay = null;
+
+try {
+  var raw = localStorage.getItem(KEY);
+  if (raw) {
+    var o = JSON.parse(raw);
+    if (o && Array.isArray(o.plans)) state.plans = o.plans.map(migrate);
+    if (o && o.settings) state.settings = Object.assign({}, state.settings, o.settings);
+  }
+} catch (e) {}
+
+/* ---------- helpers ---------- */
+function $(s){ return document.querySelector(s); }
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function nl(s){ return s.replace(/\n/g, "<br>"); }
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+function pad(n){ return (n < 10 ? "0" : "") + n; }
+function today(){ var d = new Date(); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+function utc(s){ var p = s.split("-"); return Date.UTC(+p[0], +p[1] - 1, +p[2]); }
+function diff(a, b){ return Math.round((utc(a) - utc(b)) / 864e5); }
+function addYears(s, k){
+  if (!k) return s;
+  var p = s.split("-"), y = +p[0] + k, m = +p[1], d = +p[2];
+  var leap = (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+  if (m === 2 && d === 29 && !leap) d = 28;
+  return y + "-" + pad(m) + "-" + pad(d);
+}
+function fmt(s){
+  if (!s) return "";
+  return new Date(utc(s)).toLocaleDateString("en-GB", {day: "numeric", month: "short", year: "numeric", timeZone: "UTC"});
+}
+function pl(n, w){ return n + " " + w + (n === 1 ? "" : "s"); }
+function T(type){ return TYPES[type] || TYPES.Other; }
+
+function win(p){ return {s: p.start, e: p.end}; }
+
+/* Older saved plans: one goal + flat requirements -> goals with stages. Drops the old yearly-repeat flag. */
+function migrate(p){
+  if (!p.goals) {
+    var reqs = (p.reqs || []).map(function(r){ return {text: r.text || "", note: r.note || ""}; });
+    p.goals = (p.goal || reqs.length) ? [{text: p.goal || "", stages: reqs.length ? [{title: "", reqs: reqs}] : []}] : [];
+  }
+  delete p.goal; delete p.reqs; delete p.repeat;
+  if (!p.tasks) p.tasks = [];
+  if (!p.sugg) p.sugg = {};
+  return p;
+}
+function statusOf(w){
+  var t = today();
+  if (t < w.s) return "soon";
+  if (t > w.e) return "done";
+  return "now";
+}
+function stText(w, st){
+  var t = today(), d;
+  if (st === "now") { d = diff(w.e, t); return d === 0 ? "Last day" : pl(d, "day") + " left"; }
+  if (st === "soon") { d = diff(w.s, t); return d === 1 ? "Starts tomorrow" : "Starts in " + pl(d, "day"); }
+  d = diff(t, w.e); return "Ended " + pl(d, "day") + " ago";
+}
+function progress(w){
+  var t = today(), total = diff(w.e, w.s) + 1, done = diff(t, w.s) + 1;
+  return Math.max(0, Math.min(100, Math.round(done / total * 100)));
+}
+
+/* ---------- persistence ---------- */
+var remoteRef = null, writing = false, pendingWrite = false, timer = null;
+
+function snapshotData(){ return JSON.parse(JSON.stringify({v: 1, plans: state.plans, settings: state.settings})); }
+function commit(){
+  dirty = true;
+  try { localStorage.setItem(KEY, JSON.stringify(snapshotData())); } catch (e) {}
+  if (remoteRef) { clearTimeout(timer); timer = setTimeout(flush, 500); }
+}
+function flush(){
+  if (!remoteRef) return;
+  if (writing) { pendingWrite = true; return; }
+  writing = true;
+  remoteRef.set(snapshotData()).then(function(){ setSync("cloud"); }, function(){ setSync("error"); }).then(function(){
+    writing = false;
+    if (pendingWrite) { pendingWrite = false; flush(); }
+  });
+}
+function setSync(s){
+  syncState = s;
+  var el = $("#syncMsg");
+  if (el) el.textContent = syncText();
+}
+function syncText(){
+  if (syncState === "cloud") return "Saved to your account — available on any device you sign in on.";
+  if (syncState === "error") return "Couldn't reach your account just now. Your plans are saved on this phone.";
+  return "Saved on this phone.";
+}
+
+function initRemote(){
+  if (!(window.claude && window.claude.use)) return;
+  var done = false;
+  setTimeout(function(){ done = true; }, 10000);
+  Promise.all([window.claude.use("db"), window.claude.use("user")]).then(function(r){
+    var db = r[0], user = r[1];
+    if (done || !db || !user) return null;
+    return user.id().then(function(id){
+      if (!id) return null;
+      var ref = db.collection("data/users/" + id).doc("state");
+      return ref.get().then(function(snap){
+        var wasDirty = dirty;
+        if (snap.exists) {
+          var d = snap.data() || {};
+          if (!wasDirty) {
+            if (Array.isArray(d.plans)) state.plans = d.plans.map(migrate);
+            if (d.settings) state.settings = Object.assign({}, state.settings, d.settings);
+            try { localStorage.setItem(KEY, JSON.stringify(snapshotData())); } catch (e) {}
+          } else if (Array.isArray(d.plans)) {
+            var have = {}; state.plans.forEach(function(p){ have[p.id] = 1; });
+            d.plans.forEach(function(p){ if (!have[p.id]) state.plans.push(migrate(p)); });
+          }
+          remoteRef = ref;
+          if (wasDirty) flush();
+          setSync("cloud");
+        } else {
+          remoteRef = ref;
+          if (state.plans.length || wasDirty) flush(); else setSync("cloud");
+        }
+        applySettings();
+        render(true);
+      });
+    });
+  }).catch(function(){ setSync("local"); });
+}
+
+/* ---------- settings / theme ---------- */
+function applySettings(){
+  var s = state.settings, th = THEMES[s.theme] || THEMES.sky, st = document.documentElement.style;
+  Object.keys(th.v).forEach(function(k){ st.setProperty(k, th.v[k]); });
+  st.fontSize = (FS[s.fs] || 16) + "px";
+  document.body.style.fontFamily = (FONTS[s.font] || FONTS.clean).stack;
+  var m = document.querySelector('meta[name="theme-color"]');
+  if (m) m.setAttribute("content", th.v["--bg"]);
+}
+
+/* ---------- views ---------- */
+function cardHTML(p){
+  var t = T(p.type), w = win(p), st = statusOf(w);
+  var extra = "";
+  if (st === "now") extra = '<div class="bar"><i style="width:' + progress(w) + '%"></i></div>';
+  var exam = "";
+  if (p.exam) {
+    var ex = p.exam, d = diff(ex, today());
+    if (d >= 0 && st !== "done") exam = " · Exam " + (d === 0 ? "today" : "in " + pl(d, "day"));
+  }
+  return '<button class="plan" data-act="open" data-id="' + esc(p.id) + '" style="background:' + t.bg + ';color:' + t.fg + '">' +
+    '<div class="pt">' + esc(p.name) + '</div>' +
+    '<div class="pm">' + esc(p.type) + ' · ' + fmt(w.s) + ' – ' + fmt(w.e) + '</div>' +
+    '<div class="pn">' + stText(w, st) + esc(exam) + '</div>' + extra + '</button>';
+}
+
+/* Suggest running a plan again at the same dates, a year (or more) later. Shows from 30 days before. */
+function suggestions(){
+  var t = today(), out = [];
+  state.plans.forEach(function(p){
+    var n = 1;
+    while (addYears(p.end, n) < t && n < 100) n++;
+    var s1 = addYears(p.start, n);
+    if (p.sugg && p.sugg[s1]) return;
+    if (diff(s1, t) > 30) return;
+    if (state.plans.some(function(x){ return x.id !== p.id && x.name === p.name && x.start === s1; })) return;
+    out.push({p: p, s: s1, e: addYears(p.end, n), n: n});
+  });
+  out.sort(function(a, b){ return a.s < b.s ? -1 : 1; });
+  return out;
+}
+function findSugg(b){
+  return suggestions().filter(function(x){ return x.p.id === b.dataset.id && x.s === b.dataset.sd; })[0];
+}
+function copyPlan(sg){
+  var c = JSON.parse(JSON.stringify(sg.p));
+  c.id = uid(); c.start = sg.s; c.end = sg.e; c.sugg = {};
+  if (c.exam) c.exam = addYears(c.exam, sg.n);
+  return c;
+}
+function suggHTML(list){
+  if (!list.length) return "";
+  var h = '<div class="sec">Suggested for this season <b>' + list.length + '</b></div>';
+  list.forEach(function(x){
+    var attrs = ' data-id="' + esc(x.p.id) + '" data-sd="' + esc(x.s) + '"';
+    h += '<div class="sugg" style="border-left-color:' + T(x.p.type).bg + '"><div class="stt">Do “' + esc(x.p.name) + '” again?</div>' +
+      '<div class="smm">It ran ' + fmt(x.p.start) + ' – ' + fmt(x.p.end) + '. Same time again: ' + fmt(x.s) + ' – ' + fmt(x.e) + '.</div>' +
+      '<div class="sbt"><button class="sbtn pri" data-act="sadd"' + attrs + '>Add it</button><button class="sbtn" data-act="sedit"' + attrs + '>Edit first</button><button class="sbtn" data-act="sskip"' + attrs + '>Skip</button></div></div>';
+  });
+  return h;
+}
+
+function homeHTML(){
+  var groups = {now: [], soon: [], done: []};
+  state.plans.forEach(function(p){ var w = win(p); groups[statusOf(w)].push({p: p, w: w}); });
+  groups.now.sort(function(a, b){ return a.w.e < b.w.e ? -1 : 1; });
+  groups.soon.sort(function(a, b){ return a.w.s < b.w.s ? -1 : 1; });
+  groups.done.sort(function(a, b){ return a.w.e < b.w.e ? 1 : -1; });
+  function sec(title, list, empty){
+    return '<div class="sec">' + title + ' <b>' + list.length + '</b></div>' +
+      (list.length ? list.map(function(x){ return cardHTML(x.p); }).join("") : '<div class="empty">' + empty + '</div>');
+  }
+  var html = suggHTML(suggestions());
+  if (!state.plans.length) {
+    html += '<div class="welcome"><h2>No plans yet</h2><p>Tap <b>Create</b> to add your first plan. Plans sort themselves by date.</p></div>';
+  }
+  html += sec("Existing", groups.now, "Nothing running right now.");
+  html += sec("Yet to start", groups.soon, "Nothing coming up.");
+  html += sec("Completed", groups.done, "Finished plans will appear here.");
+  return html;
+}
+
+function newStage(){ return {title: "", reqs: [{text: "", note: ""}]}; }
+function newGoal(){ return {text: "", stages: [newStage()]}; }
+function newDraft(){
+  return {name: "", start: today(), end: "", goals: [newGoal()], tasks: [""], exam: "", type: "Knowledge"};
+}
+function draftFrom(p){
+  var goals = (p.goals || []).map(function(g){
+    var stages = (g.stages || []).map(function(s){
+      var reqs = (s.reqs && s.reqs.length ? s.reqs : [{text: "", note: ""}]).map(function(r){ return {text: r.text, note: r.note}; });
+      return {title: s.title || "", reqs: reqs};
+    });
+    if (!stages.length) stages.push(newStage());
+    return {text: g.text || "", stages: stages};
+  });
+  if (!goals.length) goals.push(newGoal());
+  return {id: p.id, name: p.name, start: p.start, end: p.end, goals: goals,
+    tasks: (p.tasks && p.tasks.length ? p.tasks : [""]).slice(), exam: p.exam || "", type: p.type};
+}
+
+var ARROW = '<div class="arr"><svg viewBox="0 0 24 34" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v26M5 21l7 9 7-9"/></svg></div>';
+
+function reqCard(r, gi, si, ri){
+  var at = ' data-g="' + gi + '" data-s="' + si + '" data-r="' + ri + '"';
+  return '<div class="req"><div class="top"><input type="text"' + at + ' data-rk="text" value="' + esc(r.text) + '" placeholder="Requirement"><button class="x" data-act="delreq"' + at + ' aria-label="Remove requirement">×</button></div>' +
+    '<textarea' + at + ' data-rk="note" rows="2" placeholder="Note: how will I meet this?">' + esc(r.note) + '</textarea></div>';
+}
+function goalForm(g, gi){
+  var n = draft.goals.length;
+  var h = '<div class="goal"><div class="ghead"><span class="gn">Goal ' + (gi + 1) + '</span>' +
+    (n > 1 ? '<button class="x" data-act="delgoal" data-g="' + gi + '" aria-label="Remove goal">×</button>' : '') + '</div>';
+  h += '<textarea data-g="' + gi + '" data-gk="text" rows="2" placeholder="What do you want to achieve?">' + esc(g.text) + '</textarea>';
+  h += '<div class="lbl" style="margin-top:.8rem">Requirements flow <small>— stages run top to bottom; put several requirements in one stage</small></div>';
+  g.stages.forEach(function(s, si){
+    var at = ' data-g="' + gi + '" data-s="' + si + '"';
+    if (si > 0) h += ARROW;
+    h += '<div class="stage"><div class="shead"><span class="badge">Stage ' + (si + 1) + '</span>' +
+      '<input type="text"' + at + ' data-sk="title" value="' + esc(s.title) + '" placeholder="Stage name (optional)">' +
+      '<button class="mv" data-act="stup"' + at + (si === 0 ? " disabled" : "") + ' aria-label="Move stage up">↑</button>' +
+      '<button class="mv" data-act="stdown"' + at + (si === g.stages.length - 1 ? " disabled" : "") + ' aria-label="Move stage down">↓</button>' +
+      '<button class="x" data-act="delstage"' + at + ' aria-label="Remove stage">×</button></div>';
+    s.reqs.forEach(function(r, ri){ h += reqCard(r, gi, si, ri); });
+    h += '<button class="add sm" data-act="addreq"' + at + '>+ Add requirement</button></div>';
+  });
+  h += '<div style="margin-top:.6rem"><button class="add" data-act="addstage" data-g="' + gi + '">↓ Add next stage</button></div></div>';
+  return h;
+}
+
+function formHTML(){
+  var d = draft;
+  function e(k){ return errors[k] ? '<div class="err">' + errors[k] + '</div>' : ""; }
+  var h = '<div class="form">';
+  h += '<div class="field"><label>Plan name</label><input type="text" data-k="name" value="' + esc(d.name) + '" placeholder="e.g. Winter strength block">' + e("name") + '</div>';
+  h += '<div class="row2"><div class="field"><label>Start date</label><input type="date" data-k="start" value="' + esc(d.start) + '">' + e("start") + '</div>' +
+       '<div class="field"><label>End date</label><input type="date" data-k="end" value="' + esc(d.end) + '">' + e("end") + '</div></div>';
+  h += '<div class="lbl">Goals</div>';
+  d.goals.forEach(function(g, gi){ h += goalForm(g, gi); });
+  h += '<button class="add" data-act="addgoal">+ Add another goal</button>';
+  h += '<div class="lbl" style="margin-top:1.1rem">Tasks</div>';
+  d.tasks.forEach(function(t, i){
+    h += '<div class="task"><span class="dot"></span><input type="text" data-ti="' + i + '" value="' + esc(t) + '" placeholder="Task"><button class="x" data-act="deltask" data-i="' + i + '" aria-label="Remove task">×</button></div>';
+  });
+  h += '<button class="add" data-act="addtask">+ Add task</button>';
+  h += '<div class="field" style="margin-top:1.1rem"><label>Exam date <small style="text-transform:none;letter-spacing:0">(optional)</small></label><input type="date" data-k="exam" value="' + esc(d.exam) + '"></div>';
+  h += '<div class="lbl">Type</div><div class="types">';
+  Object.keys(TYPES).forEach(function(k){
+    var t = TYPES[k];
+    h += '<button class="tchip' + (d.type === k ? " on" : "") + '" data-act="type" data-v="' + k + '" style="background:' + t.bg + ';color:' + t.fg + '">' + (d.type === k ? "✓ " : "") + k + '</button>';
+  });
+  h += '</div>';
+  h += '<button class="btn" style="margin-top:1.4rem" data-act="save">' + (d.id ? "Save changes" : "Save plan") + '</button>';
+  if (d.id) h += '<button class="btn ghost" data-act="cancel">Cancel</button>';
+  h += '</div>';
+  return h;
+}
+
+function blk(title, inner){ return '<div class="blk"><h3>' + title + '</h3>' + inner + '</div>'; }
+
+function detailHTML(p){
+  var t = T(p.type), w = win(p), st = statusOf(w);
+  var h = '<div class="hero" style="background:' + t.bg + ';color:' + t.fg + '"><span class="chip">' + esc(p.type) + '</span>' +
+    '<h2>' + esc(p.name) + '</h2><div>' + fmt(w.s) + ' → ' + fmt(w.e) + '</div><div class="sub">' + stText(w, st) + '</div>' +
+    (st === "now" ? '<div class="bar"><i style="width:' + progress(w) + '%"></i></div>' : "") + '</div>';
+  (p.goals || []).forEach(function(g, gi){
+    var inner = "";
+    if (g.text) inner += '<p class="goalhead"><b>' + nl(esc(g.text)) + '</b></p>';
+    if (g.stages && g.stages.length) {
+      inner += '<div class="flow">' + g.stages.map(function(s, si){
+        return (si > 0 ? ARROW : "") + '<div class="stg"><div class="sb">Stage ' + (si + 1) + (s.title ? " · " + esc(s.title) : "") + '</div>' +
+          s.reqs.map(function(r){
+            return '<div class="rq"><b>' + esc(r.text || "Untitled requirement") + '</b>' + (r.note ? '<div class="how">' + nl(esc(r.note)) + '</div>' : "") + '</div>';
+          }).join("") + '</div>';
+      }).join("") + '</div>';
+    }
+    h += blk(p.goals.length > 1 ? "Goal " + (gi + 1) : "Goal", inner);
+  });
+  if (p.tasks && p.tasks.length) h += blk("Tasks", "<ul>" + p.tasks.map(function(x){ return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>");
+  if (p.exam) {
+    var ex = p.exam, d = diff(ex, today());
+    var when = d > 0 ? "in " + pl(d, "day") : d === 0 ? "today" : pl(-d, "day") + " ago";
+    h += blk("Exam date", "<p><b>" + fmt(ex) + "</b> · " + when + "</p>");
+  }
+  h += '<div class="actions"><button class="btn" data-act="edit">Edit</button><button class="btn ghost" data-act="askdel">Delete</button></div>';
+  return h;
+}
+
+function settingsHTML(){
+  var s = state.settings, h = "";
+  h += '<div class="opt"><h3>Colour theme</h3><div class="themes">';
+  Object.keys(THEMES).forEach(function(k){
+    var th = THEMES[k];
+    h += '<button class="th' + (s.theme === k ? " on" : "") + '" data-act="theme" data-v="' + k + '" style="background:' + th.v["--card"] + ';color:' + th.v["--text"] + '"><i style="background:' + th.sw + '"></i>' + th.name + '</button>';
+  });
+  h += '</div></div>';
+  h += '<div class="opt"><h3>Font size</h3><div class="seg">';
+  FS_LABEL.forEach(function(l, i){
+    h += '<button class="' + (s.fs === i ? "on" : "") + '" data-act="fs" data-v="' + i + '" style="font-size:' + (0.85 + i * 0.12) + 'rem">' + l + '</button>';
+  });
+  h += '</div></div>';
+  h += '<div class="opt"><h3>Font style</h3><div class="fonts">';
+  Object.keys(FONTS).forEach(function(k){
+    h += '<button class="' + (s.font === k ? "on" : "") + '" data-act="font" data-v="' + k + '" style="font-family:' + FONTS[k].stack + '">' + FONTS[k].name + '<small>Abc 123</small></button>';
+  });
+  h += '</div></div>';
+  var done = state.plans.map(function(p){ return {p: p, w: win(p)}; }).filter(function(x){ return statusOf(x.w) === "done"; })
+    .sort(function(a, b){ return a.w.e < b.w.e ? 1 : -1; });
+  h += '<div class="opt"><h3>History <span style="text-transform:none;letter-spacing:0">(completed plans)</span></h3>';
+  if (!done.length) h += '<div class="empty">Completed plans will show up here.</div>';
+  done.forEach(function(x){
+    h += '<button class="hist" data-act="open" data-id="' + esc(x.p.id) + '"><span class="sq" style="background:' + T(x.p.type).bg + '"></span><div><b>' + esc(x.p.name) + '</b><span>' + esc(x.p.type) + ' · ' + fmt(x.w.s) + ' – ' + fmt(x.w.e) + '</span></div></button>';
+  });
+  h += '</div>';
+  h += '<div class="opt"><h3>Backup</h3><p class="bk">Keep a copy of all your plans as a file on your phone, and load it back any time.</p>' +
+    '<button class="btn" style="margin-top:0" data-act="backup">Save backup</button>' +
+    '<button class="btn ghost" data-act="restore">Restore from backup</button>' +
+    '<input type="file" id="restoreFile" accept=".json,application/json" hidden></div>';
+  h += '<div class="sync" id="syncMsg">' + syncText() + '</div>';
+  return h;
+}
+
+function modalHTML(){
+  if (modal.restore) {
+    var n = modal.restore.plans.length;
+    return '<div class="dlg"><h3>Restore this backup?</h3><p>' + pl(n, "plan") + ' found. This replaces the plans currently in the app.</p>' +
+      '<div class="actions"><button class="btn ghost" data-act="canceldel">Cancel</button><button class="btn" data-act="confirmrestore">Restore</button></div></div>';
+  }
+  var p = state.plans.filter(function(x){ return x.id === modal.id; })[0];
+  return '<div class="dlg"><h3>Delete this plan?</h3><p>' + esc(p ? p.name : "") + ' will be removed for good.</p>' +
+    '<div class="actions"><button class="btn ghost" data-act="canceldel">Keep it</button><button class="btn danger" data-act="confirmdel">Delete</button></div></div>';
+}
+
+/* ---------- render ---------- */
+var BACK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
+$("#backBtn").innerHTML = BACK_SVG;
+
+function render(keep){
+  var view = $("#view"), st = view.scrollTop, title = "", html = "", back = false, tab = "home";
+  var plan = route.id ? state.plans.filter(function(p){ return p.id === route.id; })[0] : null;
+  if (route.name === "detail" && !plan) route = {name: "home", id: null};
+  if (route.name === "home") { title = "My plans"; html = homeHTML(); }
+  else if (route.name === "create") { title = draft && draft.id ? "Edit plan" : "New plan"; html = formHTML(); tab = "create"; back = !!(draft && draft.id); }
+  else if (route.name === "settings") { title = "Settings"; html = settingsHTML(); tab = "settings"; }
+  else if (route.name === "detail") { title = plan.name; html = detailHTML(plan); back = true; }
+  $("#title").textContent = title;
+  $("#backBtn").hidden = !back;
+  ["create", "home", "settings"].forEach(function(k){ $("#tab-" + k).classList.toggle("on", k === tab); });
+  view.innerHTML = html;
+  view.scrollTop = keep ? st : 0;
+  var m = $("#modal");
+  if (modal) { m.innerHTML = modalHTML(); m.classList.add("show"); } else { m.classList.remove("show"); m.innerHTML = ""; }
+  if (focusSel) { var f = view.querySelector(focusSel); if (f) f.focus(); focusSel = null; }
+  lastDay = today();
+}
+
+function go(name, id){
+  route = {name: name, id: id || null};
+  if (name === "create") { if (!draft) draft = newDraft(); }
+  else { draft = null; }
+  errors = {};
+  render(false);
+}
+function toast(msg){
+  var t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  setTimeout(function(){ t.classList.remove("show"); }, 1700);
+}
+
+/* ---------- actions ---------- */
+function savePlan(){
+  var d = draft; errors = {};
+  if (!d.name.trim()) errors.name = "Give your plan a name.";
+  if (!d.start) errors.start = "Pick a start date.";
+  if (!d.end) errors.end = "Pick an end date.";
+  else if (d.start && d.end < d.start) errors.end = "End must be on or after start.";
+  if (Object.keys(errors).length) {
+    render(true);
+    var first = $("#view .err"); if (first && first.scrollIntoView) first.scrollIntoView({block: "center"});
+    return;
+  }
+  var goals = d.goals.map(function(g){
+    var stages = g.stages.map(function(s){
+      return {title: s.title.trim(), reqs: s.reqs.filter(function(r){ return r.text.trim() || r.note.trim(); }).map(function(r){ return {text: r.text.trim(), note: r.note.trim()}; })};
+    }).filter(function(s){ return s.title || s.reqs.length; });
+    return {text: g.text.trim(), stages: stages};
+  }).filter(function(g){ return g.text || g.stages.length; });
+  var plan = {
+    id: d.id || uid(), name: d.name.trim(), start: d.start, end: d.end, goals: goals,
+    tasks: d.tasks.map(function(t){ return t.trim(); }).filter(Boolean),
+    exam: d.exam || "", type: d.type, sugg: {}
+  };
+  var idx = -1;
+  state.plans.forEach(function(p, i){ if (p.id === plan.id) { idx = i; plan.sugg = p.sugg || {}; } });
+  if (idx >= 0) state.plans[idx] = plan; else state.plans.push(plan);
+  if (d.from) {
+    state.plans.forEach(function(p){ if (p.id === d.from) { p.sugg = p.sugg || {}; p.sugg[d.fromS] = "added"; } });
+  }
+  commit();
+  var editing = !!d.id;
+  draft = null;
+  toast("Plan saved");
+  if (editing) go("detail", plan.id); else go("home");
+}
+
+document.addEventListener("click", function(e){
+  var b = e.target.closest("[data-act]"); if (!b) return;
+  var a = b.dataset.act, v = b.dataset.v, i = +b.dataset.i, g = +b.dataset.g, s = +b.dataset.s, r = +b.dataset.r;
+  if (a === "tab") {
+    if (v === "create") { if (route.name !== "create") { draft = newDraft(); route = {name: "create", id: null}; errors = {}; render(false); } }
+    else go(v);
+  }
+  else if (a === "open") go("detail", b.dataset.id);
+  else if (a === "back") {
+    if (route.name === "create" && draft && draft.id) go("detail", draft.id); else go("home");
+  }
+  else if (a === "edit") {
+    var p = state.plans.filter(function(x){ return x.id === route.id; })[0];
+    if (p) { draft = draftFrom(p); route = {name: "create", id: null}; errors = {}; render(false); }
+  }
+  else if (a === "cancel") go("detail", draft.id);
+  else if (a === "askdel") { modal = {id: route.id}; render(true); }
+  else if (a === "canceldel") { modal = null; render(true); }
+  else if (a === "confirmdel") {
+    state.plans = state.plans.filter(function(x){ return x.id !== modal.id; });
+    modal = null; commit(); toast("Plan deleted"); go("home");
+  }
+  else if (a === "addgoal") { draft.goals.push(newGoal()); focusSel = '[data-gk="text"][data-g="' + (draft.goals.length - 1) + '"]'; render(true); }
+  else if (a === "delgoal") { draft.goals.splice(g, 1); if (!draft.goals.length) draft.goals.push(newGoal()); render(true); }
+  else if (a === "addstage") {
+    var gs = draft.goals[g].stages; gs.push(newStage());
+    focusSel = '[data-g="' + g + '"][data-s="' + (gs.length - 1) + '"][data-r="0"][data-rk="text"]'; render(true);
+  }
+  else if (a === "delstage") { var ds = draft.goals[g].stages; ds.splice(s, 1); if (!ds.length) ds.push(newStage()); render(true); }
+  else if (a === "stup" || a === "stdown") {
+    var ms = draft.goals[g].stages, j = a === "stup" ? s - 1 : s + 1;
+    if (j >= 0 && j < ms.length) { var tmp = ms[s]; ms[s] = ms[j]; ms[j] = tmp; }
+    render(true);
+  }
+  else if (a === "addreq") {
+    var rq = draft.goals[g].stages[s].reqs; rq.push({text: "", note: ""});
+    focusSel = '[data-g="' + g + '"][data-s="' + s + '"][data-r="' + (rq.length - 1) + '"][data-rk="text"]'; render(true);
+  }
+  else if (a === "delreq") { var dr = draft.goals[g].stages[s].reqs; dr.splice(r, 1); if (!dr.length) dr.push({text: "", note: ""}); render(true); }
+  else if (a === "backup") doBackup();
+  else if (a === "restore") { var rf = $("#restoreFile"); if (rf) rf.click(); }
+  else if (a === "confirmrestore") {
+    var rs = modal.restore, rsn = rs.settings || {};
+    state.plans = rs.plans;
+    if (Object.prototype.hasOwnProperty.call(THEMES, rsn.theme)) state.settings.theme = rsn.theme;
+    if (typeof rsn.fs === "number" && FS[rsn.fs]) state.settings.fs = rsn.fs;
+    if (Object.prototype.hasOwnProperty.call(FONTS, rsn.font)) state.settings.font = rsn.font;
+    modal = null; applySettings(); commit(); toast("Backup restored"); render(false);
+  }
+  else if (a === "sadd") {
+    var sg = findSugg(b);
+    if (sg) { sg.p.sugg = sg.p.sugg || {}; state.plans.push(copyPlan(sg)); sg.p.sugg[sg.s] = "added"; commit(); toast("Added for " + fmt(sg.s)); render(true); }
+  }
+  else if (a === "sskip") {
+    var sk = findSugg(b);
+    if (sk) { sk.p.sugg = sk.p.sugg || {}; sk.p.sugg[sk.s] = "skipped"; commit(); render(true); }
+  }
+  else if (a === "sedit") {
+    var se = findSugg(b);
+    if (se) {
+      draft = draftFrom(se.p); draft.id = undefined; draft.start = se.s; draft.end = se.e;
+      if (draft.exam) draft.exam = addYears(draft.exam, se.n);
+      draft.from = se.p.id; draft.fromS = se.s;
+      route = {name: "create", id: null}; errors = {}; render(false);
+    }
+  }
+  else if (a === "addtask") { draft.tasks.push(""); focusSel = '[data-ti="' + (draft.tasks.length - 1) + '"]'; render(true); }
+  else if (a === "deltask") { draft.tasks.splice(i, 1); if (!draft.tasks.length) draft.tasks.push(""); render(true); }
+  else if (a === "type") { draft.type = v; render(true); }
+  else if (a === "save") savePlan();
+  else if (a === "theme") { state.settings.theme = v; applySettings(); commit(); render(true); }
+  else if (a === "fs") { state.settings.fs = +v; applySettings(); commit(); render(true); }
+  else if (a === "font") { state.settings.font = v; applySettings(); commit(); render(true); }
+});
+
+function onInput(e){
+  var t = e.target; if (!draft) return;
+  if (t.dataset.k) { draft[t.dataset.k] = t.type === "checkbox" ? t.checked : t.value; }
+  else if (t.dataset.g !== undefined) {
+    var gg = draft.goals[+t.dataset.g];
+    if (t.dataset.gk) gg.text = t.value;
+    else if (t.dataset.sk) gg.stages[+t.dataset.s].title = t.value;
+    else if (t.dataset.rk) gg.stages[+t.dataset.s].reqs[+t.dataset.r][t.dataset.rk] = t.value;
+  }
+  else if (t.dataset.ti !== undefined) { draft.tasks[+t.dataset.ti] = t.value; }
+}
+document.addEventListener("input", onInput);
+document.addEventListener("change", onInput);
+document.addEventListener("keydown", function(e){
+  var t = e.target;
+  if (e.key === "Enter" && draft && t.dataset && t.dataset.ti !== undefined) {
+    e.preventDefault();
+    var i = +t.dataset.ti;
+    draft.tasks.splice(i + 1, 0, "");
+    focusSel = '[data-ti="' + (i + 1) + '"]';
+    render(true);
+  }
+});
+document.addEventListener("visibilitychange", function(){
+  if (!document.hidden && lastDay !== today() && !draft) render(true);
+});
+
+/* ---------- backup / restore ---------- */
+var DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+function cleanPlan(p){
+  var s = function(x){ return typeof x === "string" ? x : ""; };
+  var c = {id: p.id, name: s(p.name), start: p.start, end: p.end,
+    type: Object.prototype.hasOwnProperty.call(TYPES, p.type) ? p.type : "Other",
+    exam: DATE_RE.test(p.exam || "") ? p.exam : "", tasks: [], goals: [], sugg: {}};
+  if (Array.isArray(p.tasks)) c.tasks = p.tasks.map(s).filter(Boolean);
+  var goalsIn = Array.isArray(p.goals) ? p.goals : ((p.goal || (p.reqs && p.reqs.length)) ? [{text: p.goal, stages: [{title: "", reqs: p.reqs}]}] : []);
+  goalsIn.forEach(function(g){
+    if (!g || typeof g !== "object") return;
+    var stages = [];
+    (Array.isArray(g.stages) ? g.stages : []).forEach(function(st){
+      if (!st || typeof st !== "object") return;
+      var reqs = [];
+      (Array.isArray(st.reqs) ? st.reqs : []).forEach(function(r){ if (r && typeof r === "object") reqs.push({text: s(r.text), note: s(r.note)}); });
+      stages.push({title: s(st.title), reqs: reqs});
+    });
+    c.goals.push({text: s(g.text), stages: stages});
+  });
+  if (p.sugg && typeof p.sugg === "object") Object.keys(p.sugg).forEach(function(k){ if (DATE_RE.test(k)) c.sugg[k] = "done"; });
+  return c;
+}
+function doBackup(){
+  var json = JSON.stringify(snapshotData(), null, 2), name = "season-plans-backup-" + today() + ".json";
+  if (!(window.claude && window.claude.use)) {
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([json], {type: "application/json"}));
+    a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1500);
+    toast("Backup saved");
+    return;
+  }
+  window.claude.use("downloads").then(function(dl){
+    if (!dl) { toast("Backup isn't available in this view"); return; }
+    return dl.save({filename: name, data: json}).then(function(){ toast("Backup saved"); }, function(err){
+      if (err && err.code === "declined") return;
+      toast("Couldn't save the backup");
+    });
+  }).catch(function(){ toast("Couldn't save the backup"); });
+}
+document.addEventListener("change", function(e){
+  var t = e.target;
+  if (!t || t.id !== "restoreFile" || !t.files || !t.files[0]) return;
+  var rd = new FileReader();
+  rd.onload = function(){
+    t.value = "";
+    try {
+      var o = JSON.parse(rd.result);
+      if (!o || !Array.isArray(o.plans)) throw new Error("bad");
+      var seen = {}, plans = [];
+      o.plans.forEach(function(p){
+        if (p && typeof p.id === "string" && typeof p.name === "string" && DATE_RE.test(p.start) && DATE_RE.test(p.end) && !seen[p.id]) {
+          seen[p.id] = 1; plans.push(cleanPlan(p));
+        }
+      });
+      modal = {restore: {plans: plans, settings: (o.settings && typeof o.settings === "object") ? o.settings : {}}};
+      render(true);
+    } catch (err) { toast("That isn't a Season Plans backup"); }
+  };
+  rd.onerror = function(){ toast("Couldn't read that file"); };
+  rd.readAsText(t.files[0]);
+});
+
+/* ---------- start ---------- */
+applySettings();
+render(false);
+initRemote();
+
+/* ---------- installable app support ---------- */
+try {
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+    window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); });
+  }
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
+} catch (e) {}
+})();
+</script>
+</body>
+</html>
